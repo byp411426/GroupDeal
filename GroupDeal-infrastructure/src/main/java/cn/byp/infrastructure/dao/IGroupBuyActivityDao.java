@@ -12,4 +12,7 @@ import java.util.List;
 public interface IGroupBuyActivityDao {
 
     List<GroupBuyActivity> queryGroupBuyActivityList();
+
+    //查询有效活动配置
+    GroupBuyActivity queryValidGroupBuyActivity(GroupBuyActivity groupBuyActivityReq);
 }

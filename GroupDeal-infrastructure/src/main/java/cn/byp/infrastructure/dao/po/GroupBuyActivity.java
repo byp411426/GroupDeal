@@ -8,6 +8,7 @@ import lombok.NoArgsConstructor;
 import java.io.Serial;
 import java.io.Serializable;
 import java.time.LocalDateTime;
+import java.util.Date;
 
 /**
  * @author linnuo
@@ -87,12 +88,12 @@ public class GroupBuyActivity implements Serializable { // 1. 加上接口
     /**
      * 活动开始时间 (建议用 LocalDateTime)
      */
-    private LocalDateTime startTime;
+    private Date startTime;
 
     /**
      * 活动结束时间 (建议用 LocalDateTime)
      */
-    private LocalDateTime endTime;
+    private Date endTime;
 
     /**
      * 人群标签规则标识
@@ -107,10 +108,10 @@ public class GroupBuyActivity implements Serializable { // 1. 加上接口
     /**
      * 创建时间
      */
-    private LocalDateTime createTime;
+    private Date createTime;
 
     /**
      * 更新时间
      */
-    private LocalDateTime updateTime;
+    private Date updateTime;
 }
