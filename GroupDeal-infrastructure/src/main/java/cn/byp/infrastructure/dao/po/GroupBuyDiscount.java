@@ -1,5 +1,6 @@
 package cn.byp.infrastructure.dao.po;
 
+import cn.byp.domain.activity.model.valobj.DiscountTypeEum;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;

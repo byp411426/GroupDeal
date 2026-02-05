@@ -14,6 +14,9 @@ import lombok.NoArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.boot.autoconfigure.web.WebProperties;
 import org.springframework.stereotype.Service;
+
+import java.math.BigDecimal;
+
 //工厂类
 @Service
 public class DefaultActivityStrategyFactory {
@@ -34,6 +37,7 @@ public class DefaultActivityStrategyFactory {
         //查询到的东西需要放到上下文中，方便使用
         private GroupBuyActivityDiscountVO groupBuyActivityDiscountVO;
         private SkuVO skuVO;
+        private BigDecimal deductionPrice;
 
     }
 

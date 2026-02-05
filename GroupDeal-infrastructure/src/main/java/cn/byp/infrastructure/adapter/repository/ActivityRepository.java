@@ -1,6 +1,7 @@
 package cn.byp.infrastructure.adapter.repository;
 
 import cn.byp.domain.activity.adapter.repository.IActivityRepository;
+import cn.byp.domain.activity.model.valobj.DiscountTypeEum;
 import cn.byp.domain.activity.model.valobj.GroupBuyActivityDiscountVO;
 import cn.byp.domain.activity.model.valobj.SkuVO;
 import cn.byp.infrastructure.dao.IGroupBuyActivityDao;
@@ -43,7 +44,7 @@ public class ActivityRepository implements IActivityRepository {
         //构造折扣配置类型
         GroupBuyActivityDiscountVO.GroupBuyDiscount groupBuyDiscount = GroupBuyActivityDiscountVO.GroupBuyDiscount.builder().discountName(groupBuyDiscountRes.getDiscountName())
                 .discountDesc(groupBuyDiscountRes.getDiscountDesc())
-                .discountType(groupBuyDiscountRes.getDiscountType())
+                .discountType(DiscountTypeEum.getByCode(groupBuyDiscountRes.getDiscountType()))
                 .marketPlan(groupBuyDiscountRes.getMarketPlan())
                 .marketExpr(groupBuyDiscountRes.getMarketExpr())
                 .tagId(groupBuyDiscountRes.getTagId())
