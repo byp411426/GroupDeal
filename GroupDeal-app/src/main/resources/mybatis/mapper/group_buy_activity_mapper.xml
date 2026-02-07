@@ -24,33 +24,24 @@
     </resultMap>
 
     <sql id="Base_Column_List">
-        id, activity_id, activity_name, source, channel, goods_id, discount_id,
+        id, activity_id, activity_name, discount_id,
         group_type, take_limit_count, target, valid_time, status, start_time,
-        end_time, tag_id, tag_scope, create_time, update_time
+        end_time, tag_id, tag_scope
     </sql>
 
     <select id="queryGroupBuyActivityList" resultMap="dataMap">
-        select
-        <include refid="Base_Column_List"/>
-        from group_buy_activity
+        select * from group_buy_activity
     </select>
 
-    <select id="queryGroupBuyActivityById" parameterType="java.lang.Long" resultMap="dataMap">
+
+
+    <select id="queryValidGroupBuyActivityById" parameterType="cn.byp.infrastructure.dao.po.GroupBuyActivity" resultMap="dataMap">
         select
         <include refid="Base_Column_List"/>
         from group_buy_activity
-        where activity_id = #{activityId}
+        where activity_id = #{activityId} and status = 1
     </select>
     
-    <select id="queryValidGroupBuyActivity" parameterType="cn.byp.infrastructure.dao.po.GroupBuyActivity" resultMap="dataMap">
-        select
-            activity_id,activity_name,source,channel,goods_id,
-            discount_id,group_type,take_limit_count,target,valid_time,status,
-            start_time,end_time,tag_id,tag_scope
-        from group_buy_activity
-        where source = #{source} and channel = #{channel}
-        order by id desc
-        limit 1
-    </select>
+
 
 </mapper>

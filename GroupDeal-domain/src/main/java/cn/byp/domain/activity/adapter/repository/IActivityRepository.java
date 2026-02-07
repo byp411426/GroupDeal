@@ -1,7 +1,10 @@
 package cn.byp.domain.activity.adapter.repository;
 
 import cn.byp.domain.activity.model.valobj.GroupBuyActivityDiscountVO;
+import cn.byp.domain.activity.model.valobj.ScSkuActivityVO;
 import cn.byp.domain.activity.model.valobj.SkuVO;
+
+import java.math.BigDecimal;
 
 /**
  * @author Fuzhengwei bugstack.cn @小傅哥
@@ -10,8 +13,10 @@ import cn.byp.domain.activity.model.valobj.SkuVO;
  */
 public interface IActivityRepository {
 
-    GroupBuyActivityDiscountVO queryGroupBuyActivityDiscountVO(String source, String channel);
+    GroupBuyActivityDiscountVO queryGroupBuyActivityDiscountVO(Long activityId);
 
     SkuVO querySkuByGoodsId(String goodsId);
+
+    ScSkuActivityVO querySCSkuActivityBySCGoodsId(String source, String channel, String goodsId);
 
 }

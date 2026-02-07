@@ -3,12 +3,15 @@ package cn.byp.infrastructure.adapter.repository;
 import cn.byp.domain.activity.adapter.repository.IActivityRepository;
 import cn.byp.domain.activity.model.valobj.DiscountTypeEum;
 import cn.byp.domain.activity.model.valobj.GroupBuyActivityDiscountVO;
+import cn.byp.domain.activity.model.valobj.ScSkuActivityVO;
 import cn.byp.domain.activity.model.valobj.SkuVO;
 import cn.byp.infrastructure.dao.IGroupBuyActivityDao;
 import cn.byp.infrastructure.dao.IGroupBuyDiscountDao;
+import cn.byp.infrastructure.dao.IScSkuActivityDao;
 import cn.byp.infrastructure.dao.ISkuDao;
 import cn.byp.infrastructure.dao.po.GroupBuyActivity;
 import cn.byp.infrastructure.dao.po.GroupBuyDiscount;
+import cn.byp.infrastructure.dao.po.ScSkuActivity;
 import cn.byp.infrastructure.dao.po.Sku;
 import jakarta.annotation.Resource;
 import org.springframework.stereotype.Repository;
@@ -24,16 +27,20 @@ public class ActivityRepository implements IActivityRepository {
     private IGroupBuyDiscountDao groupBuyDiscountDao;
    @Resource
    private ISkuDao skuDao;
+   @Resource
+   private IScSkuActivityDao scSkuActivityDao;
 
 
 
     @Override
-    public GroupBuyActivityDiscountVO queryGroupBuyActivityDiscountVO(String source, String channel) {
+    public GroupBuyActivityDiscountVO queryGroupBuyActivityDiscountVO(Long activityID) {
+
         //根据拼团渠道查询配置中最新的一个有效的活动
         GroupBuyActivity groupBuyActivityReq = new GroupBuyActivity();
-        groupBuyActivityReq.setSource(source);
-        groupBuyActivityReq.setChannel(channel);
-        GroupBuyActivity groupBuyActivityRes = groupBuyActivityDao.queryValidGroupBuyActivity(groupBuyActivityReq);
+        //设置查询活动的ID
+        groupBuyActivityReq.setActivityId(activityID);
+
+        GroupBuyActivity groupBuyActivityRes = groupBuyActivityDao.queryValidGroupBuyActivityById(groupBuyActivityReq);
 
         //从查询结果中获取优惠ID
         String discountId = groupBuyActivityRes.getDiscountId();
@@ -53,10 +60,7 @@ public class ActivityRepository implements IActivityRepository {
         return GroupBuyActivityDiscountVO.builder()
                 .activityId(groupBuyActivityRes.getActivityId())
                 .activityName(groupBuyActivityRes.getActivityName())
-                .source(groupBuyActivityRes.getSource())
-                .channel(groupBuyActivityRes.getChannel())
                 .groupBuyDiscount(groupBuyDiscount)
-                .goodsId(groupBuyActivityRes.getGoodsId())
                 .groupType(groupBuyActivityRes.getGroupType())
                 .takeLimitCount(groupBuyActivityRes.getTakeLimitCount())
                 .target(groupBuyActivityRes.getTarget())
@@ -66,9 +70,10 @@ public class ActivityRepository implements IActivityRepository {
                 .endTime(groupBuyActivityRes.getEndTime())
                 .tagId(groupBuyActivityRes.getTagId())
                 .tagScope(groupBuyActivityRes.getTagScope())
-                .build()
-                ;
+                .build();
     }
+
+
 
     @Override
     public SkuVO querySkuByGoodsId(String goodsId) {
@@ -76,5 +81,22 @@ public class ActivityRepository implements IActivityRepository {
         return SkuVO.builder().goodsId(sku.getGoodsId())
                 .goodsName(sku.getGoodsName())
                 .originalPrice(sku.getOriginalPrice()).build();
+    }
+
+    @Override
+    public ScSkuActivityVO querySCSkuActivityBySCGoodsId(String source, String channel, String goodsID) {
+        //首先先根据商品ID查询对应的活动ID，需要那个商品活动对应配置表
+        ScSkuActivity scSkuActivityReq = new ScSkuActivity();
+        scSkuActivityReq.setSource(source);
+        scSkuActivityReq.setChannel(channel);
+        scSkuActivityReq.setGoodsId(goodsID);
+        ScSkuActivity scSkuActivity = scSkuActivityDao.querySCSkuActivityBySCGoodsId(scSkuActivityReq);
+
+        return ScSkuActivityVO.builder()
+                .source(scSkuActivity.getSource())
+                .chanel(scSkuActivity.getChannel())
+                .activityId(scSkuActivity.getActivityId())
+                .goodsId(scSkuActivity.getGoodsId())
+                .build();
     }
 }
