@@ -60,13 +60,13 @@ public class TagRepository implements ITagRepository {
 
         try {
             crowdTagsDetailDao.addCrowdTagsUserId(crowdTagsDetailReq);
-
-            // 获取BitSet
-            RBitSet bitSet = redisService.getBitSet(tagId);
-            bitSet.set(redisService.getIndexFromUserId(userId), true);
         } catch (DuplicateKeyException ignore) {
             // 忽略唯一索引冲突
         }
+
+        // 获取BitSet - 无论数据库插入是否成功，都更新Redis
+        RBitSet bitSet = redisService.getBitSet(tagId);
+        bitSet.set(redisService.getIndexFromUserId(userId), true);
     }
 
     @Override

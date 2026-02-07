@@ -1,9 +1,12 @@
 package cn.byp.domain.activity.model.valobj;
 
+import cn.byp.types.common.Constants;
 import lombok.*;
+import org.apache.commons.lang3.StringUtils;
 
 import java.time.LocalDateTime;
 import java.util.Date;
+import java.util.Objects;
 
 @Builder
 @NoArgsConstructor
@@ -111,5 +114,29 @@ public class GroupBuyActivityDiscountVO {
      */
         private String tagId;
     }
+
+    private boolean hasScope(String scopeFlag) {
+        if (StringUtils.isBlank(this.tagScope)) return false;
+
+        String[] parts = this.tagScope.split(Constants.SPLIT);
+        for (String p : parts) {
+            if (StringUtils.isBlank(p)) continue;
+            if (scopeFlag.equals(p.trim())) return true;
+        }
+        return false;
+        }
+
+        //isvisible方法，只有tagscope就是有1这个值，表示存在isvisible限制，默认为false.如果没有这个值，直接放行，为true，因为没有这个限制
+        // true = 没有限制，false = 有限制
+        public boolean isVisible() {
+            return !hasScope("1");
+        }
+
+        // true = 没有限制，false = 有限制
+        //isenable方法，只有tagscope就是有2这个值，表示存在isenable限制，默认为false
+        public boolean isEnable() {
+            return !hasScope("2");
+        }
+
 
 }

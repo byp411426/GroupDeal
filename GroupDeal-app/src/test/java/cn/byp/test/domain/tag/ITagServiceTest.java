@@ -27,6 +27,7 @@ public class ITagServiceTest {
     @Resource
     private IRedisService redisService;
 
+
     @Test
     public void test_tag_job() {
         tagService.execTagBatchJob("RQ_KJHKL98UU78H66554GFDV", "10001");
@@ -38,6 +39,12 @@ public class ITagServiceTest {
         // 是否存在
         log.info("xiaofuge 存在，预期结果为 true，测试结果:{}", bitSet.get(redisService.getIndexFromUserId("xiaofuge")));
         log.info("gudebai 不存在，预期结果为 false，测试结果:{}", bitSet.get(redisService.getIndexFromUserId("gudebai")));
+    }
+
+    @Test
+    public void test_null_tag_bitmap() {
+        RBitSet bitSet = redisService.getBitSet("null");
+        log.info("测试结果:{}", bitSet.isExists());
     }
 
 }

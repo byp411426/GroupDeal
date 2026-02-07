@@ -12,6 +12,7 @@ import cn.byp.domain.activity.service.trial.thread.QuerySkuVOFromDBThreadTask;
 import cn.byp.types.design.framework.tree.StrategyHandler;
 import cn.byp.types.enums.ResponseCode;
 import cn.byp.types.exception.AppException;
+import com.alibaba.fastjson.JSON;
 import jakarta.annotation.Resource;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
@@ -25,7 +26,9 @@ import java.util.concurrent.*;
 public class MarketNode extends AbstractGroupBuyMarketSupport<MarketProductEntity, DefaultActivityStrategyFactory.DynamicContext, TrialBalanceEntity> {
 
     @Resource
-    private EndNode endNode;
+    private TagNode tagNode;
+    @Resource
+    private ErrorNode errorNode;
 
     //引入线程池
     @Resource
@@ -62,7 +65,9 @@ public class MarketNode extends AbstractGroupBuyMarketSupport<MarketProductEntit
         IDiscountCalculateService discountCalculateService = discountCalculateServiceMap.get(groupBuyDiscount.getMarketPlan());
 
         if(null==discountCalculateService){
-            throw new AppException(ResponseCode.E00001.getCode(),ResponseCode.E00001.getInfo());
+            log.info("不存在{}类型的折扣计算服务，支持类型为:{}", groupBuyDiscount.getMarketPlan(), JSON.toJSONString(discountCalculateServiceMap.keySet()));
+
+            throw new AppException(ResponseCode.E0001.getCode(),ResponseCode.E0001.getInfo());
         }
 
         //计算优惠后的价格
@@ -76,6 +81,10 @@ public class MarketNode extends AbstractGroupBuyMarketSupport<MarketProductEntit
 
     @Override
     public StrategyHandler<MarketProductEntity, DefaultActivityStrategyFactory.DynamicContext, TrialBalanceEntity> get(MarketProductEntity requestParameter, DefaultActivityStrategyFactory.DynamicContext dynamicContext) {
-        return endNode;
+        // 不存在配置的拼团活动，走异常节点
+        if (null == dynamicContext.getGroupBuyActivityDiscountVO() || null == dynamicContext.getSkuVO() || null == dynamicContext.getDeductionPrice()) {
+            return errorNode;
+        }
+        return tagNode;
     }
 }

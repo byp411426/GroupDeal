@@ -13,7 +13,9 @@ import cn.byp.infrastructure.dao.po.GroupBuyActivity;
 import cn.byp.infrastructure.dao.po.GroupBuyDiscount;
 import cn.byp.infrastructure.dao.po.ScSkuActivity;
 import cn.byp.infrastructure.dao.po.Sku;
+import cn.byp.infrastructure.redis.IRedisService;
 import jakarta.annotation.Resource;
+import org.redisson.api.RBitSet;
 import org.springframework.stereotype.Repository;
 
 
@@ -29,6 +31,8 @@ public class ActivityRepository implements IActivityRepository {
    private ISkuDao skuDao;
    @Resource
    private IScSkuActivityDao scSkuActivityDao;
+   @Resource
+   private IRedisService redisService;
 
 
 
@@ -98,5 +102,12 @@ public class ActivityRepository implements IActivityRepository {
                 .activityId(scSkuActivity.getActivityId())
                 .goodsId(scSkuActivity.getGoodsId())
                 .build();
+    }
+    @Override
+    public boolean isTagCrowdRange(String tagId, String userId) {
+        RBitSet bitSet = redisService.getBitSet(tagId);
+        if (!bitSet.isExists()) return true;
+        // 判断用户是否存在人群中
+        return bitSet.get(redisService.getIndexFromUserId(userId));
     }
 }
