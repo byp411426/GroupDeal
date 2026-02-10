@@ -13,6 +13,7 @@ import cn.byp.infrastructure.dao.po.GroupBuyActivity;
 import cn.byp.infrastructure.dao.po.GroupBuyDiscount;
 import cn.byp.infrastructure.dao.po.ScSkuActivity;
 import cn.byp.infrastructure.dao.po.Sku;
+import cn.byp.infrastructure.dcc.DCCService;
 import cn.byp.infrastructure.redis.IRedisService;
 import jakarta.annotation.Resource;
 import org.redisson.api.RBitSet;
@@ -33,6 +34,9 @@ public class ActivityRepository implements IActivityRepository {
    private IScSkuActivityDao scSkuActivityDao;
    @Resource
    private IRedisService redisService;
+
+   @Resource
+   private DCCService dccService;
 
 
 
@@ -109,5 +113,15 @@ public class ActivityRepository implements IActivityRepository {
         if (!bitSet.isExists()) return true;
         // 判断用户是否存在人群中
         return bitSet.get(redisService.getIndexFromUserId(userId));
+    }
+
+    @Override
+    public boolean downgradeSwitch() {
+        return dccService.isDowngradeSwitch();
+    }
+
+    @Override
+    public boolean cutRange(String userId) {
+        return dccService.isCutRange(userId);
     }
 }

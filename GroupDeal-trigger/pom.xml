@@ -40,6 +40,12 @@
             <groupId>cn.byp</groupId>
             <artifactId>GroupDeal-domain</artifactId>
         </dependency>
+        <dependency>
+            <groupId>org.redisson</groupId>
+            <artifactId>redisson</artifactId>
+            <version>3.45.1</version>
+            <scope>compile</scope>
+        </dependency>
     </dependencies>
 
     <build>

@@ -22,5 +22,9 @@ public interface IActivityRepository {
 
     boolean isTagCrowdRange(String tagId, String userId);
 
+    boolean downgradeSwitch();
+
+    boolean cutRange(String userId);
+
 
 }
