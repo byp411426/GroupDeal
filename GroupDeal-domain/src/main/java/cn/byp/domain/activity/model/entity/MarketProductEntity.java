@@ -14,6 +14,7 @@ import lombok.NoArgsConstructor;
 @Builder
 public class MarketProductEntity {
 //营销商品
+    private Long activityId;
     /** 用户ID */
     private String userId;
     /** 商品ID */
