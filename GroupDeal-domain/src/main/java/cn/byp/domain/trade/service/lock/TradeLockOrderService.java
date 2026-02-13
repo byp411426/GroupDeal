@@ -1,10 +1,11 @@
-package cn.byp.domain.trade.service;
+package cn.byp.domain.trade.service.lock;
 
 import cn.byp.domain.trade.adapter.repository.ITradeRepository;
 import cn.byp.domain.trade.model.aggregate.GroupBuyOrderAggregate;
 import cn.byp.domain.trade.model.entity.*;
 import cn.byp.domain.trade.model.valobj.GroupBuyProgressVO;
-import cn.byp.domain.trade.service.factory.TradeRuleFilterFactory;
+import cn.byp.domain.trade.service.ITradeLockOrderService;
+import cn.byp.domain.trade.service.lock.factory.TradeRuleFilterFactory;
 import cn.byp.types.design.framework.link.model2.chain.BusinessLinkedList;
 import jakarta.annotation.Resource;
 import lombok.extern.slf4j.Slf4j;
@@ -12,7 +13,7 @@ import org.springframework.stereotype.Service;
 
 @Slf4j
 @Service
-public class TradeOrderService implements ITradeOrderService {
+public class TradeLockOrderService  implements ITradeLockOrderService {
 
     @Resource
     private ITradeRepository repository;
@@ -56,4 +57,5 @@ public class TradeOrderService implements ITradeOrderService {
         // 锁定聚合订单 - 这会用户只是下单还没有支付。后续会有2个流程；支付成功、超时未支付（回退）
         return repository.lockMarketPayOrder(groupBuyOrderAggregate);
     }
+
 }

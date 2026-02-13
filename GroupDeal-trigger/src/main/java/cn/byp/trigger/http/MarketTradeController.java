@@ -13,7 +13,7 @@ import cn.byp.domain.trade.model.entity.PayActivityEntity;
 import cn.byp.domain.trade.model.entity.PayDiscountEntity;
 import cn.byp.domain.trade.model.entity.UserEntity;
 import cn.byp.domain.trade.model.valobj.GroupBuyProgressVO;
-import cn.byp.domain.trade.service.ITradeOrderService;
+import cn.byp.domain.trade.service.ITradeLockOrderService;
 import cn.byp.types.enums.ResponseCode;
 import cn.byp.types.exception.AppException;
 import com.alibaba.fastjson.JSON;
@@ -43,7 +43,7 @@ public class MarketTradeController implements IMarketTradeService {
     private IIndexGroupBuyMarketService indexGroupBuyMarketService;
 
     @Resource
-    private ITradeOrderService tradeOrderService;
+    private ITradeLockOrderService tradeOrderService;
 
     @Override
     public Response<LockMarketPayOrderResponseDTO> lockMarketPayOrder(LockMarketPayOrderRequestDTO lockMarketPayOrderRequestDTO) {
@@ -123,6 +123,7 @@ public class MarketTradeController implements IMarketTradeService {
                             .startTime(groupBuyActivityDiscountVO.getStartTime())
                             .endTime(groupBuyActivityDiscountVO.getEndTime())
                             .targetCount(groupBuyActivityDiscountVO.getTarget())
+                            .validTime(groupBuyActivityDiscountVO.getValidTime())
                             .build(),
                     PayDiscountEntity.builder()
                             .source(source)

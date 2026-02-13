@@ -1,10 +1,10 @@
-package cn.byp.domain.trade.service.factory;
+package cn.byp.domain.trade.service.lock.factory;
 
 import cn.byp.domain.trade.model.entity.GroupBuyActivityEntity;
 import cn.byp.domain.trade.model.entity.TradeRuleCommandEntity;
 import cn.byp.domain.trade.model.entity.TradeRuleFilterBackEntity;
-import cn.byp.domain.trade.service.filter.ActivityUsabilityRuleFilter;
-import cn.byp.domain.trade.service.filter.UserTakeLimitRuleFilter;
+import cn.byp.domain.trade.service.lock.filter.ActivityUsabilityRuleFilter;
+import cn.byp.domain.trade.service.lock.filter.UserTakeLimitRuleFilter;
 import cn.byp.types.design.framework.link.model2.LinkArmory;
 import cn.byp.types.design.framework.link.model2.chain.BusinessLinkedList;
 import lombok.AllArgsConstructor;
