@@ -2,17 +2,18 @@ package cn.byp.infrastructure.adapter.repository;
 
 import cn.byp.domain.trade.adapter.repository.ITradeRepository;
 import cn.byp.domain.trade.model.aggregate.GroupBuyOrderAggregate;
-import cn.byp.domain.trade.model.entity.MarketPayOrderEntity;
-import cn.byp.domain.trade.model.entity.PayActivityEntity;
-import cn.byp.domain.trade.model.entity.PayDiscountEntity;
-import cn.byp.domain.trade.model.entity.UserEntity;
+import cn.byp.domain.trade.model.entity.*;
 import cn.byp.domain.trade.model.valobj.GroupBuyProgressVO;
 import cn.byp.domain.trade.model.valobj.TradeOrderStatusEnumVO;
+import cn.byp.infrastructure.dao.IGroupBuyActivityDao;
 import cn.byp.infrastructure.dao.IGroupBuyOrderDao;
 import cn.byp.infrastructure.dao.IGroupBuyOrderListDao;
+import cn.byp.infrastructure.dao.po.GroupBuyActivity;
 import cn.byp.infrastructure.dao.po.GroupBuyOrder;
 import cn.byp.infrastructure.dao.po.GroupBuyOrderList;
+import cn.byp.types.common.Constants;
 import cn.byp.types.common.SnowflakeIdGenerator;
+import cn.byp.types.enums.ActivityStatusEnumVO;
 import cn.byp.types.enums.ResponseCode;
 import cn.byp.types.exception.AppException;
 import jakarta.annotation.Resource;
@@ -27,6 +28,8 @@ public class TradeRepository implements ITradeRepository {
     private IGroupBuyOrderDao groupBuyOrderDao;
     @Resource
     private IGroupBuyOrderListDao groupBuyOrderListDao;
+    @Resource
+    private IGroupBuyActivityDao groupBuyActivityDao;
 
 
     @Override
@@ -57,6 +60,9 @@ public class TradeRepository implements ITradeRepository {
         PayActivityEntity payActivityEntity = groupBuyOrderAggregate.getPayActivityEntity();
         /** 支付优惠实体对象 */
         PayDiscountEntity payDiscountEntity  = groupBuyOrderAggregate.getPayDiscountEntity();
+        //拼团活动限制的次数,可能为空，为空就不限制
+        Integer userTakeOrderCount = groupBuyOrderAggregate.getUserTakeOrderCount();
+
         //teamID有可能为空，也有可能不为空，为空是首次发起拼团，不为空是和别人组队
         String teamId = payActivityEntity.getTeamId();
         if(StringUtils.isBlank(teamId)){
@@ -102,6 +108,9 @@ public class TradeRepository implements ITradeRepository {
                 .deductionPrice(payDiscountEntity.getDeductionPrice())
                 .status(TradeOrderStatusEnumVO.CREATE.getCode())
                 .outTradeNo(payDiscountEntity.getOutTradeNo())
+                // 构建 bizId 唯一值；活动id_用户id_参与次数累加
+                .bizId(payActivityEntity.getActivityId() + Constants.UNDERLINE + userEntity.getUserId() + Constants.UNDERLINE + (userTakeOrderCount + 1))
+
                 .build();
         //防止唯一索引冲突
         try {
@@ -132,4 +141,32 @@ public class TradeRepository implements ITradeRepository {
                 .lockCount(groupBuyOrder.getLockCount())
                 .build();
     }
+
+    @Override
+    public GroupBuyActivityEntity queryGroupBuyActivityEntityByActivityId(Long activityId) {
+        GroupBuyActivity groupBuyActivity = groupBuyActivityDao.queryGroupBuyActivityByActivityId(activityId);
+        return GroupBuyActivityEntity.builder()
+                .activityId(groupBuyActivity.getActivityId())
+                .activityName(groupBuyActivity.getActivityName())
+                .discountId(groupBuyActivity.getDiscountId())
+                .groupType(groupBuyActivity.getGroupType())
+                .takeLimitCount(groupBuyActivity.getTakeLimitCount())
+                .target(groupBuyActivity.getTarget())
+                .validTime(groupBuyActivity.getValidTime())
+                .status(ActivityStatusEnumVO.valueOf(groupBuyActivity.getStatus()))
+                .startTime(groupBuyActivity.getStartTime())
+                .endTime(groupBuyActivity.getEndTime())
+                .tagId(groupBuyActivity.getTagId())
+                .tagScope(groupBuyActivity.getTagScope())
+                .build();
+    }
+
+    @Override
+    public Integer queryOrderCountByActivityId(Long activityId, String userId) {
+        GroupBuyOrderList groupBuyOrderListReq = new GroupBuyOrderList();
+        groupBuyOrderListReq.setActivityId(activityId);
+        groupBuyOrderListReq.setUserId(userId);
+        return groupBuyOrderListDao.queryOrderCountByActivityId(groupBuyOrderListReq);
+    }
+
 }

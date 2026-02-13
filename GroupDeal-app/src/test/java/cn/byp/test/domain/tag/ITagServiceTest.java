@@ -28,6 +28,7 @@ public class ITagServiceTest {
     private IRedisService redisService;
 
 
+    //执行人群标签批次任务，同时也加入用户
     @Test
     public void test_tag_job() {
         tagService.execTagBatchJob("RQ_KJHKL98UU78H66554GFDV", "10001");

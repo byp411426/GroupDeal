@@ -1,6 +1,7 @@
 package cn.byp.domain.trade.adapter.repository;
 
 import cn.byp.domain.trade.model.aggregate.GroupBuyOrderAggregate;
+import cn.byp.domain.trade.model.entity.GroupBuyActivityEntity;
 import cn.byp.domain.trade.model.entity.MarketPayOrderEntity;
 import cn.byp.domain.trade.model.valobj.GroupBuyProgressVO;
 
@@ -11,4 +12,9 @@ public interface ITradeRepository {
     MarketPayOrderEntity lockMarketPayOrder(GroupBuyOrderAggregate groupBuyOrderAggregate);
 
     GroupBuyProgressVO queryGroupBuyProgress(String teamId);
+
+    GroupBuyActivityEntity queryGroupBuyActivityEntityByActivityId(Long activityId);
+
+    Integer queryOrderCountByActivityId(Long activityId, String userId);
+
 }

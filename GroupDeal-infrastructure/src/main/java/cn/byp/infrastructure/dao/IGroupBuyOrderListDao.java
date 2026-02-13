@@ -16,4 +16,5 @@ public interface IGroupBuyOrderListDao {
     //查询拼团订单详情
     GroupBuyOrderList queryGroupBuyOrderRecordByOutTradeNo(GroupBuyOrderList groupBuyOrderListReq);
 
+    Integer queryOrderCountByActivityId(GroupBuyOrderList groupBuyOrderListReq);
 }

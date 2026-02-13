@@ -30,19 +30,22 @@ public class DefaultActivityStrategyFactory {
         return rootNode;
     }
     @Data
-@AllArgsConstructor
-@NoArgsConstructor
-@Builder
-    public static class DynamicContext{
-        //查询到的东西需要放到上下文中，方便使用
+    @AllArgsConstructor
+    @NoArgsConstructor
+    @Builder
+    public static class DynamicContext {
+        // 拼团活动营销配置值对象
         private GroupBuyActivityDiscountVO groupBuyActivityDiscountVO;
+        // 商品信息
         private SkuVO skuVO;
+        // 折扣金额
         private BigDecimal deductionPrice;
+        // 支付金额
+        private BigDecimal payPrice;
+        // 活动可见性限制
         private boolean visible;
+        // 活动
         private boolean enable;
-
     }
-
-
 
 }
