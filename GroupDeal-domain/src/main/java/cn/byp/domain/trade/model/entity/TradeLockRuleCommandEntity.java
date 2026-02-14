@@ -15,7 +15,7 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 @NoArgsConstructor
 //入参
-public class TradeRuleCommandEntity {
+public class TradeLockRuleCommandEntity {
 
     /** 用户ID */
     private String userId;
