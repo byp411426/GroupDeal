@@ -237,6 +237,12 @@ public class TradeRepository implements ITradeRepository {
             throw new AppException(ResponseCode.UPDATE_ZERO);
         }
 
+        // 2.1. 减少锁定数量
+        int updateSubCount = groupBuyOrderDao.updateSubtractionLockCount(groupBuyTeamEntity.getTeamId());
+        if (1 != updateSubCount) {
+            throw new AppException(ResponseCode.UPDATE_ZERO);
+        }
+
         // 3. 更新拼团完成状态
         if (groupBuyTeamEntity.getTargetCount() - groupBuyTeamEntity.getCompleteCount() == 1) {
             int updateOrderStatusCount = groupBuyOrderDao.updateOrderStatus2COMPLETE(groupBuyTeamEntity.getTeamId());
