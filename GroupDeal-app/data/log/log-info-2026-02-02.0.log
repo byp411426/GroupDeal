@@ -1,0 +1,46 @@
+26-02-02.20:52:21.341 [main            ] INFO  GroupBuyActivityDaoTest - Starting GroupBuyActivityDaoTest using Java 17.0.16 with PID 23030 (started by linnuo in /Users/linnuo/IdeaProjects/java_project/GroupDeal/GroupDeal-app)
+26-02-02.20:52:21.342 [main            ] INFO  GroupBuyActivityDaoTest - The following 1 profile is active: "dev"
+26-02-02.20:52:21.740 [main            ] INFO  OptionalValidatorFactoryBean - Failed to set up a Bean Validation provider: jakarta.validation.NoProviderFoundException: Unable to create a Configuration, because no Jakarta Bean Validation provider could be found. Add a provider like Hibernate Validator (RI) to your classpath.
+26-02-02.20:52:21.956 [main            ] INFO  GroupBuyActivityDaoTest - Started GroupBuyActivityDaoTest in 0.795 seconds (process running for 1.333)
+26-02-02.20:54:17.138 [main            ] INFO  GroupBuyActivityDaoTest - Starting GroupBuyActivityDaoTest using Java 17.0.16 with PID 23061 (started by linnuo in /Users/linnuo/IdeaProjects/java_project/GroupDeal/GroupDeal-app)
+26-02-02.20:54:17.139 [main            ] INFO  GroupBuyActivityDaoTest - The following 1 profile is active: "dev"
+26-02-02.20:54:17.533 [main            ] INFO  OptionalValidatorFactoryBean - Failed to set up a Bean Validation provider: jakarta.validation.NoProviderFoundException: Unable to create a Configuration, because no Jakarta Bean Validation provider could be found. Add a provider like Hibernate Validator (RI) to your classpath.
+26-02-02.20:54:17.732 [main            ] INFO  GroupBuyActivityDaoTest - Started GroupBuyActivityDaoTest in 0.75 seconds (process running for 1.145)
+26-02-02.20:54:22.008 [main            ] INFO  HikariDataSource       - HikariPool-1 - Starting...
+26-02-02.20:55:36.925 [main            ] INFO  GroupBuyActivityDaoTest - Starting GroupBuyActivityDaoTest using Java 17.0.16 with PID 23079 (started by linnuo in /Users/linnuo/IdeaProjects/java_project/GroupDeal/GroupDeal-app)
+26-02-02.20:55:36.925 [main            ] INFO  GroupBuyActivityDaoTest - The following 1 profile is active: "dev"
+26-02-02.20:55:37.342 [main            ] INFO  OptionalValidatorFactoryBean - Failed to set up a Bean Validation provider: jakarta.validation.NoProviderFoundException: Unable to create a Configuration, because no Jakarta Bean Validation provider could be found. Add a provider like Hibernate Validator (RI) to your classpath.
+26-02-02.20:55:37.534 [main            ] INFO  GroupBuyActivityDaoTest - Started GroupBuyActivityDaoTest in 0.781 seconds (process running for 1.156)
+26-02-02.20:55:41.793 [main            ] INFO  HikariDataSource       - HikariPool-1 - Starting...
+26-02-02.20:56:55.787 [main            ] INFO  GroupBuyActivityDaoTest - Starting GroupBuyActivityDaoTest using Java 17.0.16 with PID 23110 (started by linnuo in /Users/linnuo/IdeaProjects/java_project/GroupDeal/GroupDeal-app)
+26-02-02.20:56:55.788 [main            ] INFO  GroupBuyActivityDaoTest - The following 1 profile is active: "dev"
+26-02-02.20:56:56.182 [main            ] INFO  OptionalValidatorFactoryBean - Failed to set up a Bean Validation provider: jakarta.validation.NoProviderFoundException: Unable to create a Configuration, because no Jakarta Bean Validation provider could be found. Add a provider like Hibernate Validator (RI) to your classpath.
+26-02-02.20:56:56.383 [main            ] INFO  GroupBuyActivityDaoTest - Started GroupBuyActivityDaoTest in 0.756 seconds (process running for 1.146)
+26-02-02.20:57:00.666 [main            ] INFO  HikariDataSource       - HikariPool-1 - Starting...
+26-02-02.20:57:00.767 [main            ] INFO  HikariPool             - HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@35841d6
+26-02-02.20:57:00.768 [main            ] INFO  HikariDataSource       - HikariPool-1 - Start completed.
+26-02-02.20:57:00.846 [main            ] INFO  GroupBuyActivityDaoTest - 测试结果：groupBuyActivities=[{"activityId":100123,"activityName":"测试活动","channel":"c01","createTime":1733537980000,"discountId":"25120207","endTime":1733537980000,"goodsId":"9890001","groupType":0,"id":1,"source":"s01","startTime":1733537980000,"status":0,"tagId":"1","tagScope":"1","takeLimitCount":1,"target":1,"updateTime":1733543247000,"validTime":15}]
+26-02-02.20:57:00.851 [SpringApplicationShutdownHook] INFO  HikariDataSource       - HikariPool-1 - Shutdown initiated...
+26-02-02.20:57:00.853 [SpringApplicationShutdownHook] INFO  HikariDataSource       - HikariPool-1 - Shutdown completed.
+26-02-02.21:03:05.831 [main            ] INFO  GroupBuyDiscountDaoTest - Starting GroupBuyDiscountDaoTest using Java 17.0.16 with PID 23167 (started by linnuo in /Users/linnuo/IdeaProjects/java_project/GroupDeal/GroupDeal-app)
+26-02-02.21:03:05.832 [main            ] INFO  GroupBuyDiscountDaoTest - The following 1 profile is active: "dev"
+26-02-02.21:03:06.223 [main            ] INFO  OptionalValidatorFactoryBean - Failed to set up a Bean Validation provider: jakarta.validation.NoProviderFoundException: Unable to create a Configuration, because no Jakarta Bean Validation provider could be found. Add a provider like Hibernate Validator (RI) to your classpath.
+26-02-02.21:03:06.411 [main            ] INFO  GroupBuyDiscountDaoTest - Started GroupBuyDiscountDaoTest in 0.747 seconds (process running for 1.088)
+26-02-02.21:06:07.994 [main            ] INFO  GroupBuyDiscountDaoTest - Starting GroupBuyDiscountDaoTest using Java 17.0.16 with PID 23190 (started by linnuo in /Users/linnuo/IdeaProjects/java_project/GroupDeal/GroupDeal-app)
+26-02-02.21:06:07.994 [main            ] INFO  GroupBuyDiscountDaoTest - The following 1 profile is active: "dev"
+26-02-02.21:06:08.456 [main            ] INFO  OptionalValidatorFactoryBean - Failed to set up a Bean Validation provider: jakarta.validation.NoProviderFoundException: Unable to create a Configuration, because no Jakarta Bean Validation provider could be found. Add a provider like Hibernate Validator (RI) to your classpath.
+26-02-02.21:06:08.672 [main            ] INFO  GroupBuyDiscountDaoTest - Started GroupBuyDiscountDaoTest in 0.844 seconds (process running for 1.223)
+26-02-02.21:07:25.739 [main            ] INFO  GroupBuyDiscountDaoTest - Starting GroupBuyDiscountDaoTest using Java 17.0.16 with PID 23207 (started by linnuo in /Users/linnuo/IdeaProjects/java_project/GroupDeal/GroupDeal-app)
+26-02-02.21:07:25.740 [main            ] INFO  GroupBuyDiscountDaoTest - The following 1 profile is active: "dev"
+26-02-02.21:07:26.133 [main            ] INFO  OptionalValidatorFactoryBean - Failed to set up a Bean Validation provider: jakarta.validation.NoProviderFoundException: Unable to create a Configuration, because no Jakarta Bean Validation provider could be found. Add a provider like Hibernate Validator (RI) to your classpath.
+26-02-02.21:07:26.342 [main            ] INFO  GroupBuyDiscountDaoTest - Started GroupBuyDiscountDaoTest in 0.776 seconds (process running for 1.157)
+26-02-02.21:08:14.741 [main            ] INFO  GroupBuyDiscountDaoTest - Starting GroupBuyDiscountDaoTest using Java 17.0.16 with PID 23231 (started by linnuo in /Users/linnuo/IdeaProjects/java_project/GroupDeal/GroupDeal-app)
+26-02-02.21:08:14.741 [main            ] INFO  GroupBuyDiscountDaoTest - The following 1 profile is active: "dev"
+26-02-02.21:08:15.149 [main            ] INFO  OptionalValidatorFactoryBean - Failed to set up a Bean Validation provider: jakarta.validation.NoProviderFoundException: Unable to create a Configuration, because no Jakarta Bean Validation provider could be found. Add a provider like Hibernate Validator (RI) to your classpath.
+26-02-02.21:08:15.339 [main            ] INFO  GroupBuyDiscountDaoTest - Started GroupBuyDiscountDaoTest in 0.763 seconds (process running for 1.104)
+26-02-02.21:08:19.650 [main            ] INFO  HikariDataSource       - HikariPool-1 - Starting...
+26-02-02.21:08:19.755 [main            ] INFO  HikariPool             - HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@3595086b
+26-02-02.21:08:19.755 [main            ] INFO  HikariDataSource       - HikariPool-1 - Start completed.
+26-02-02.21:08:19.823 [main            ] INFO  GroupBuyDiscountDaoTest - 测试结果：groupBuyActivities=[{"createTime":1733538015000,"discountDesc":"测试优惠","discountId":25120207,"discountName":"测试优惠","discountType":0,"id":1,"marketExpr":"20","marketPlan":"ZJ","updateTime":1733538015000}]
+26-02-02.21:08:19.828 [SpringApplicationShutdownHook] INFO  HikariDataSource       - HikariPool-1 - Shutdown initiated...
+26-02-02.21:08:19.829 [SpringApplicationShutdownHook] INFO  HikariDataSource       - HikariPool-1 - Shutdown completed.

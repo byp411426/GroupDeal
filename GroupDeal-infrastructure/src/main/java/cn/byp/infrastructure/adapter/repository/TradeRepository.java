@@ -2,25 +2,35 @@ package cn.byp.infrastructure.adapter.repository;
 
 import cn.byp.domain.trade.adapter.repository.ITradeRepository;
 import cn.byp.domain.trade.model.aggregate.GroupBuyOrderAggregate;
+import cn.byp.domain.trade.model.aggregate.GroupBuyTeamSettlementAggregate;
 import cn.byp.domain.trade.model.entity.*;
 import cn.byp.domain.trade.model.valobj.GroupBuyProgressVO;
 import cn.byp.domain.trade.model.valobj.TradeOrderStatusEnumVO;
 import cn.byp.infrastructure.dao.IGroupBuyActivityDao;
 import cn.byp.infrastructure.dao.IGroupBuyOrderDao;
 import cn.byp.infrastructure.dao.IGroupBuyOrderListDao;
+import cn.byp.infrastructure.dao.INotifyTaskDao;
 import cn.byp.infrastructure.dao.po.GroupBuyActivity;
 import cn.byp.infrastructure.dao.po.GroupBuyOrder;
 import cn.byp.infrastructure.dao.po.GroupBuyOrderList;
+import cn.byp.infrastructure.dao.po.NotifyTask;
+import cn.byp.infrastructure.dcc.DCCService;
 import cn.byp.types.common.Constants;
 import cn.byp.types.common.SnowflakeIdGenerator;
 import cn.byp.types.enums.ActivityStatusEnumVO;
+import cn.byp.types.enums.GroupBuyOrderEnumVO;
 import cn.byp.types.enums.ResponseCode;
 import cn.byp.types.exception.AppException;
+import com.alibaba.fastjson2.JSON;
 import jakarta.annotation.Resource;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.dao.DuplicateKeyException;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.util.Date;
+import java.util.HashMap;
+import java.util.List;
 
 @Repository
 public class TradeRepository implements ITradeRepository {
@@ -30,6 +40,11 @@ public class TradeRepository implements ITradeRepository {
     private IGroupBuyOrderListDao groupBuyOrderListDao;
     @Resource
     private IGroupBuyActivityDao groupBuyActivityDao;
+    @Resource
+    private INotifyTaskDao notifyTaskDao;
+    @Resource
+    private DCCService dccService;
+
 
 
     @Override
@@ -44,6 +59,7 @@ public class TradeRepository implements ITradeRepository {
         }
         //封装我们自己的对象
        return MarketPayOrderEntity.builder()
+                .teamId(groupBuyOrderListRes.getTeamId())
                 .orderId(groupBuyOrderListRes.getOrderId())
                 .deductionPrice(groupBuyOrderListRes.getDeductionPrice())
                 .tradeOrderStatusEnumVO(TradeOrderStatusEnumVO.valueOf(groupBuyOrderListRes.getStatus()))
@@ -70,6 +86,10 @@ public class TradeRepository implements ITradeRepository {
             teamId = SnowflakeIdGenerator.getInstance().nextIdStr();
             //构建拼团对象
 
+            // 计算拼团有效时间
+            Date validStartTime = new Date();
+            Date validEndTime = new Date(validStartTime.getTime() + payActivityEntity.getValidTime() * 60 * 1000L);
+
             GroupBuyOrder groupBuyOrder = GroupBuyOrder.builder()
                     .teamId(teamId)
                     .activityId(payActivityEntity.getActivityId())
@@ -81,6 +101,8 @@ public class TradeRepository implements ITradeRepository {
                     .targetCount(payActivityEntity.getTargetCount())
                     .completeCount(0)
                     .lockCount(1)
+                    .validStartTime(validStartTime)
+                    .validEndTime(validEndTime)
                     .build();
             groupBuyOrderDao.insert(groupBuyOrder);
         }else{
@@ -168,5 +190,84 @@ public class TradeRepository implements ITradeRepository {
         groupBuyOrderListReq.setUserId(userId);
         return groupBuyOrderListDao.queryOrderCountByActivityId(groupBuyOrderListReq);
     }
+
+
+    @Override
+    public GroupBuyTeamEntity queryGroupBuyTeamByTeamId(String teamId) {
+        GroupBuyOrder groupBuyOrder = groupBuyOrderDao.queryGroupBuyTeamByTeamId(teamId);
+        if (null == groupBuyOrder) {
+            return null;
+        }
+        return GroupBuyTeamEntity.builder()
+                .teamId(groupBuyOrder.getTeamId())
+                .activityId(groupBuyOrder.getActivityId())
+                .targetCount(groupBuyOrder.getTargetCount())
+                .completeCount(groupBuyOrder.getCompleteCount())
+                .lockCount(groupBuyOrder.getLockCount())
+                .status(GroupBuyOrderEnumVO.valueOf(groupBuyOrder.getStatus()))
+                .validStartTime(groupBuyOrder.getValidStartTime())
+                .validEndTime(groupBuyOrder.getValidEndTime())
+                .build();
+    }
+
+
+
+    @Transactional(timeout = 500)
+    @Override
+    public void settlementMarketPayOrder(GroupBuyTeamSettlementAggregate groupBuyTeamSettlementAggregate) {
+
+        UserEntity userEntity = groupBuyTeamSettlementAggregate.getUserEntity();
+        GroupBuyTeamEntity groupBuyTeamEntity = groupBuyTeamSettlementAggregate.getGroupBuyTeamEntity();
+        TradePaySuccessEntity tradePaySuccessEntity = groupBuyTeamSettlementAggregate.getTradePaySuccessEntity();
+
+        // 1. 更新拼团订单明细状态
+        GroupBuyOrderList groupBuyOrderListReq = new GroupBuyOrderList();
+        groupBuyOrderListReq.setUserId(userEntity.getUserId());
+        groupBuyOrderListReq.setOutTradeNo(tradePaySuccessEntity.getOutTradeNo());
+        groupBuyOrderListReq.setOutTradeTime(tradePaySuccessEntity.getOutTradeTime());
+
+        int updateOrderListStatusCount = groupBuyOrderListDao.updateOrderStatus2COMPLETE(groupBuyOrderListReq);
+        if (1 != updateOrderListStatusCount) {
+            throw new AppException(ResponseCode.UPDATE_ZERO);
+        }
+
+        // 2. 更新拼团达成数量
+        int updateAddCount = groupBuyOrderDao.updateAddCompleteCount(groupBuyTeamEntity.getTeamId());
+        if (1 != updateAddCount) {
+            throw new AppException(ResponseCode.UPDATE_ZERO);
+        }
+
+        // 3. 更新拼团完成状态
+        if (groupBuyTeamEntity.getTargetCount() - groupBuyTeamEntity.getCompleteCount() == 1) {
+            int updateOrderStatusCount = groupBuyOrderDao.updateOrderStatus2COMPLETE(groupBuyTeamEntity.getTeamId());
+            if (1 != updateOrderStatusCount) {
+                throw new AppException(ResponseCode.UPDATE_ZERO);
+            }
+
+            // 查询拼团交易完成外部单号列表
+            List<String> outTradeNoList = groupBuyOrderListDao.queryGroupBuyCompleteOrderOutTradeNoListByTeamId(groupBuyTeamEntity.getTeamId());
+
+            // 拼团完成写入回调任务记录
+            NotifyTask notifyTask = new NotifyTask();
+            notifyTask.setActivityId(groupBuyTeamEntity.getActivityId());
+            notifyTask.setTeamId(groupBuyTeamEntity.getTeamId());
+            notifyTask.setNotifyUrl("暂无");
+            notifyTask.setNotifyCount(0);
+            notifyTask.setNotifyStatus(0);
+            notifyTask.setParameterJson(JSON.toJSONString(new HashMap<String, Object>() {{
+                put("teamId", groupBuyTeamEntity.getTeamId());
+                put("outTradeNoList", outTradeNoList);
+            }}));
+
+            notifyTaskDao.insert(notifyTask);
+        }
+
+    }
+
+    @Override
+    public boolean isSCBlackIntercept(String source, String channel) {
+        return dccService.isSCBlackIntercept(source, channel);
+    }
+
 
 }
