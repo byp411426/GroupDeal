@@ -5,7 +5,10 @@ import cn.byp.domain.trade.model.aggregate.GroupBuyTeamSettlementAggregate;
 import cn.byp.domain.trade.model.entity.GroupBuyActivityEntity;
 import cn.byp.domain.trade.model.entity.GroupBuyTeamEntity;
 import cn.byp.domain.trade.model.entity.MarketPayOrderEntity;
+import cn.byp.domain.trade.model.entity.NotifyTaskEntity;
 import cn.byp.domain.trade.model.valobj.GroupBuyProgressVO;
+
+import java.util.List;
 
 public interface ITradeRepository {
 
@@ -22,8 +25,17 @@ public interface ITradeRepository {
 
     GroupBuyTeamEntity queryGroupBuyTeamByTeamId(String teamId);
 
-    void settlementMarketPayOrder(GroupBuyTeamSettlementAggregate groupBuyTeamSettlementAggregate);
+    boolean settlementMarketPayOrder(GroupBuyTeamSettlementAggregate groupBuyTeamSettlementAggregate);
 
     boolean isSCBlackIntercept(String source, String channel);
 
+    List<NotifyTaskEntity> queryUnExecutedNotifyTaskList();
+
+    int updateNotifyTaskStatusSuccess(String teamId);
+
+    int updateNotifyTaskStatusError(String teamId);
+
+    int updateNotifyTaskStatusRetry(String teamId);
+
+    List<NotifyTaskEntity> queryUnExecutedNotifyTaskList(String teamId);
 }

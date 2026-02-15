@@ -3,6 +3,8 @@ package cn.byp.infrastructure.dao;
 import cn.byp.infrastructure.dao.po.NotifyTask;
 import org.apache.ibatis.annotations.Mapper;
 
+import java.util.List;
+
 /**
  * @author Fuzhengwei bugstack.cn @小傅哥
  * @description 回调任务
@@ -12,5 +14,15 @@ import org.apache.ibatis.annotations.Mapper;
 public interface INotifyTaskDao {
 
     void insert(NotifyTask notifyTask);
+
+    List<NotifyTask> queryUnExecutedNotifyTaskList();
+
+    NotifyTask queryUnExecutedNotifyTaskByTeamId(String teamId);
+
+    int updateNotifyTaskStatusSuccess(String teamId);
+
+    int updateNotifyTaskStatusError(String teamId);
+
+    int updateNotifyTaskStatusRetry(String teamId);
 
 }
