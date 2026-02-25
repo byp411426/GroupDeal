@@ -2,10 +2,7 @@ package cn.byp.domain.trade.adapter.repository;
 
 import cn.byp.domain.trade.model.aggregate.GroupBuyOrderAggregate;
 import cn.byp.domain.trade.model.aggregate.GroupBuyTeamSettlementAggregate;
-import cn.byp.domain.trade.model.entity.GroupBuyActivityEntity;
-import cn.byp.domain.trade.model.entity.GroupBuyTeamEntity;
-import cn.byp.domain.trade.model.entity.MarketPayOrderEntity;
-import cn.byp.domain.trade.model.entity.NotifyTaskEntity;
+import cn.byp.domain.trade.model.entity.*;
 import cn.byp.domain.trade.model.valobj.GroupBuyProgressVO;
 
 import java.util.List;
@@ -38,4 +35,14 @@ public interface ITradeRepository {
     int updateNotifyTaskStatusRetry(String teamId);
 
     List<NotifyTaskEntity> queryUnExecutedNotifyTaskList(String teamId);
+
+    /**
+     * 取消订单
+     */
+    boolean cancelOrder(String userId, String outTradeNo);
+
+    /**
+     * 查询用户订单列表
+     */
+    List<UserOrderEntity> queryUserOrderList(String userId);
 }

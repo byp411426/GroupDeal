@@ -59,7 +59,9 @@ public class TradeRepository implements ITradeRepository {
        return MarketPayOrderEntity.builder()
                 .teamId(groupBuyOrderListRes.getTeamId())
                 .orderId(groupBuyOrderListRes.getOrderId())
+                .originalPrice(groupBuyOrderListRes.getOriginalPrice())
                 .deductionPrice(groupBuyOrderListRes.getDeductionPrice())
+                .payPrice(groupBuyOrderListRes.getPayPrice())
                 .tradeOrderStatusEnumVO(TradeOrderStatusEnumVO.valueOf(groupBuyOrderListRes.getStatus()))
                 .build();
     }
@@ -127,6 +129,7 @@ public class TradeRepository implements ITradeRepository {
                 .channel(payDiscountEntity.getChannel())
                 .originalPrice(payDiscountEntity.getOriginalPrice())
                 .deductionPrice(payDiscountEntity.getDeductionPrice())
+                .payPrice(payDiscountEntity.getPayPrice())
                 .status(TradeOrderStatusEnumVO.CREATE.getCode())
                 .outTradeNo(payDiscountEntity.getOutTradeNo())
                 // 构建 bizId 唯一值；活动id_用户id_参与次数累加
@@ -143,7 +146,9 @@ public class TradeRepository implements ITradeRepository {
 
         return MarketPayOrderEntity.builder()
                 .orderId(orderId)
+                .originalPrice(payDiscountEntity.getOriginalPrice())
                 .deductionPrice(payDiscountEntity.getDeductionPrice())
+                .payPrice(payDiscountEntity.getPayPrice())
                 .tradeOrderStatusEnumVO(TradeOrderStatusEnumVO.CREATE)
                 .build();
     }
@@ -231,15 +236,9 @@ public class TradeRepository implements ITradeRepository {
             throw new AppException(ResponseCode.UPDATE_ZERO);
         }
 
-        // 2. 更新拼团达成数量
+        // 2. 更新拼团达成数量（锁单数量不减少，因为它代表参与拼团的总人数）
         int updateAddCount = groupBuyOrderDao.updateAddCompleteCount(groupBuyTeamEntity.getTeamId());
         if (1 != updateAddCount) {
-            throw new AppException(ResponseCode.UPDATE_ZERO);
-        }
-
-        // 2.1. 减少锁定数量
-        int updateSubCount = groupBuyOrderDao.updateSubtractionLockCount(groupBuyTeamEntity.getTeamId());
-        if (1 != updateSubCount) {
             throw new AppException(ResponseCode.UPDATE_ZERO);
         }
 
@@ -327,6 +326,48 @@ public class TradeRepository implements ITradeRepository {
     @Override
     public int updateNotifyTaskStatusRetry(String teamId) {
         return notifyTaskDao.updateNotifyTaskStatusRetry(teamId);
+    }
+
+    @Transactional(timeout = 500)
+    @Override
+    public boolean cancelOrder(String userId, String outTradeNo) {
+        // 1. 查询订单信息，获取 teamId
+        GroupBuyOrderList groupBuyOrderListReq = new GroupBuyOrderList();
+        groupBuyOrderListReq.setUserId(userId);
+        groupBuyOrderListReq.setOutTradeNo(outTradeNo);
+        GroupBuyOrderList orderRecord = groupBuyOrderListDao.queryGroupBuyOrderRecordByOutTradeNo(groupBuyOrderListReq);
+        if (orderRecord == null) {
+            return false;
+        }
+
+        // 2. 更新订单状态为退单（status=2）
+        int updateCount = groupBuyOrderListDao.updateOrderStatus2REFUND(groupBuyOrderListReq);
+        if (updateCount != 1) {
+            return false;
+        }
+
+        // 3. 减少拼团锁单数量
+        groupBuyOrderDao.updateSubtractionLockCount(orderRecord.getTeamId());
+
+        return true;
+    }
+
+    @Override
+    public List<UserOrderEntity> queryUserOrderList(String userId) {
+        List<GroupBuyOrderList> poList = groupBuyOrderListDao.queryUserGroupBuyOrderList(userId);
+        // 将 PO 转换为领域实体
+        return poList.stream().map(po -> UserOrderEntity.builder()
+                .orderId(po.getOrderId())
+                .teamId(po.getTeamId())
+                .activityId(po.getActivityId())
+                .goodsId(po.getGoodsId())
+                .originalPrice(po.getOriginalPrice())
+                .deductionPrice(po.getDeductionPrice())
+                .status(po.getStatus())
+                .outTradeNo(po.getOutTradeNo())
+                .createTime(po.getCreateTime())
+                .build())
+                .toList();
     }
 
 }

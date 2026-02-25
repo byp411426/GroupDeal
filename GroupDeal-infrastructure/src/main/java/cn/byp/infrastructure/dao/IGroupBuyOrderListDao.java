@@ -22,5 +22,15 @@ public interface IGroupBuyOrderListDao {
 
     int updateOrderStatus2COMPLETE(GroupBuyOrderList groupBuyOrderListReq);
 
+    int updateOrderStatus2REFUND(GroupBuyOrderList groupBuyOrderListReq);
+
     List<String> queryGroupBuyCompleteOrderOutTradeNoListByTeamId(String teamId);
+
+    List<GroupBuyOrderList> queryInProgressUserGroupBuyOrderDetailListByActivityId(Long activityId);
+
+    List<GroupBuyOrderList> queryInProgressUserGroupBuyOrderDetailListByRandom(GroupBuyOrderList groupBuyOrderListReq);
+
+    List<GroupBuyOrderList> queryInProgressUserGroupBuyOrderDetailListByUserId(GroupBuyOrderList groupBuyOrderListReq);
+
+    List<GroupBuyOrderList> queryUserGroupBuyOrderList(String userId);
 }

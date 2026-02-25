@@ -2,6 +2,10 @@ package cn.byp.domain.activity.service;
 
 import cn.byp.domain.activity.model.entity.MarketProductEntity;
 import cn.byp.domain.activity.model.entity.TrialBalanceEntity;
+import cn.byp.domain.activity.model.entity.UserGroupBuyOrderDetailEntity;
+import cn.byp.domain.activity.model.valobj.TeamStatisticVO;
+
+import java.util.List;
 
 /**
  * @author Fuzhengwei bugstack.cn @小傅哥
@@ -12,4 +16,7 @@ public interface IIndexGroupBuyMarketService {
 
     TrialBalanceEntity indexMarketTrial(MarketProductEntity marketProductEntity) throws Exception;
 
+    TeamStatisticVO queryTeamStatisticByActivityId(Long activityId);
+
+    List<UserGroupBuyOrderDetailEntity> queryInProgressUserGroupBuyOrderDetailList(Long activityId, String userId, Integer ownerCount, Integer randomCount);
 }

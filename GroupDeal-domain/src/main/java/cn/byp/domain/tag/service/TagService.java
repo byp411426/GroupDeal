@@ -33,7 +33,26 @@ public class TagService implements ITagService {
 
         // 3. 数据写入记录
         List<String> userIdList = new ArrayList<String>() {{
-            add("xiaofuge");
+            add("xiaofuge01");
+            add("xiaofuge02");
+            add("xiaofuge03");
+            add("xiaofuge04");
+            add("xiaofuge05");
+            add("xiaofuge06");
+            add("xiaofuge07");
+            add("xiaofuge08");
+            add("xiaofuge09");
+            add("xiaofuge10");
+            add("xiaofuge11");
+            add("xiaofuge12");
+            add("xiaofuge13");
+            add("xiaofuge14");
+            add("xiaofuge15");
+            add("xiaofuge16");
+            add("xiaofuge17");
+            add("xiaofuge18");
+            add("xiaofuge19");
+            add("xiaofuge20");
             add("liergou");
             add("xfg01");
             add("xfg02");

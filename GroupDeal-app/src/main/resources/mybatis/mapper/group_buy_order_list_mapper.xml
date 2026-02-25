@@ -15,6 +15,7 @@
         <result column="channel" property="channel"/>
         <result column="original_price" property="originalPrice"/>
         <result column="deduction_price" property="deductionPrice"/>
+        <result column="pay_price" property="payPrice"/>
         <result column="status" property="status"/>
         <result column="out_trade_no" property="outTradeNo"/>
         <result column="biz_id" property="bizId"/>
@@ -26,30 +27,36 @@
         insert into group_buy_order_list(
         user_id, team_id, order_id, activity_id, start_time,
         end_time, goods_id, source, channel, original_price,
-        deduction_price, status, out_trade_no, biz_id, create_time, update_time
+        deduction_price, pay_price, status, out_trade_no, biz_id, create_time, update_time
         )
         values(
         #{userId}, #{teamId}, #{orderId}, #{activityId}, #{startTime},
         #{endTime}, #{goodsId}, #{source}, #{channel}, #{originalPrice},
-        #{deductionPrice}, #{status}, #{outTradeNo}, #{bizId}, now(), now()
+        #{deductionPrice}, #{payPrice}, #{status}, #{outTradeNo}, #{bizId}, now(), now()
         )
     </insert>
 
     <select id="queryGroupBuyOrderRecordByOutTradeNo" parameterType="cn.byp.infrastructure.dao.po.GroupBuyOrderList" resultMap="dataMap">
         select user_id, team_id, order_id, activity_id, start_time,
-        end_time, goods_id, source, channel, original_price, deduction_price, status
+        end_time, goods_id, source, channel, original_price, deduction_price, pay_price, status
         from group_buy_order_list
         where out_trade_no = #{outTradeNo} and user_id = #{userId} and status = 0
     </select>
 
     <select id="queryOrderCountByActivityId" parameterType="cn.byp.infrastructure.dao.po.GroupBuyOrderList" resultType="java.lang.Integer">
         select count(id) from group_buy_order_list
-        where user_id = #{userId} and activity_id = #{activityId}
+        where user_id = #{userId} and activity_id = #{activityId} and status in (0, 1)
     </select>
 
     <update id="updateOrderStatus2COMPLETE" parameterType="cn.byp.infrastructure.dao.po.GroupBuyOrderList">
         update group_buy_order_list
         set status = 1, out_trade_time = #{outTradeTime}, update_time = now()
+        where user_id = #{userId} and out_trade_no = #{outTradeNo} and status = 0
+    </update>
+
+    <update id="updateOrderStatus2REFUND" parameterType="cn.byp.infrastructure.dao.po.GroupBuyOrderList">
+        update group_buy_order_list
+        set status = 2, update_time = now()
         where user_id = #{userId} and out_trade_no = #{outTradeNo} and status = 0
     </update>
 
@@ -59,4 +66,44 @@
         where team_id = #{teamId} and status = 1
     </select>
 
+
+    <select id="queryInProgressUserGroupBuyOrderDetailListByUserId"
+            parameterType="cn.byp.infrastructure.dao.po.GroupBuyOrderList" resultMap="dataMap">
+        select user_id, team_id, out_trade_no
+        from group_buy_order_list
+        where activity_id = #{activityId} and user_id = #{userId} and status in (0, 1) and end_time > now()
+        order by id desc
+        limit #{count}
+    </select>
+
+    <select id="queryInProgressUserGroupBuyOrderDetailListByRandom"
+            parameterType="cn.byp.infrastructure.dao.po.GroupBuyOrderList" resultMap="dataMap">
+        select user_id, team_id, out_trade_no
+        from group_buy_order_list
+        where
+            activity_id = #{activityId} and
+            team_id in (select team_id from group_buy_order where activity_id = #{activityId} and status = 0) and
+            user_id != #{userId} and
+            status in (0, 1)
+            and end_time > now()
+        order by id desc
+        limit #{count}
+    </select>
+
+    <select id="queryInProgressUserGroupBuyOrderDetailListByActivityId" parameterType="java.lang.Long"
+            resultMap="dataMap">
+        select user_id, team_id, out_trade_no
+        from group_buy_order_list
+        where activity_id = #{activityId} and status in (0, 1)
+        group by team_id, user_id, out_trade_no
+    </select>
+
+    <select id="queryUserGroupBuyOrderList" parameterType="java.lang.String" resultMap="dataMap">
+        select id, user_id, team_id, order_id, activity_id, start_time, end_time,
+               goods_id, source, channel, original_price, deduction_price, status,
+               out_trade_no, biz_id, create_time, update_time
+        from group_buy_order_list
+        where user_id = #{userId}
+        order by create_time desc
+    </select>
 </mapper>

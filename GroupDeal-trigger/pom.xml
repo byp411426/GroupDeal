@@ -41,6 +41,10 @@
             <artifactId>GroupDeal-domain</artifactId>
         </dependency>
         <dependency>
+            <groupId>cn.byp</groupId>
+            <artifactId>GroupDeal-infrastructure</artifactId>
+        </dependency>
+        <dependency>
             <groupId>org.redisson</groupId>
             <artifactId>redisson</artifactId>
             <version>3.45.1</version>

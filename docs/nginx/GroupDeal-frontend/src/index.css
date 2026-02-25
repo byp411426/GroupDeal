@@ -1,0 +1,34 @@
+/**
+ * index.css - 全局基础样式
+ *
+ * 作用：
+ * 1. 重置浏览器默认样式，保证跨浏览器一致性
+ * 2. 设置移动端优先的基础字体和盒模型
+ * 3. 模拟手机端宽度（最大 480px），居中显示
+ */
+
+/* 重置所有元素的内外边距，使用 border-box 盒模型（宽高包含 padding 和 border） */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* 根元素样式：设置字体、背景色、最小高度 */
+html, body {
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue',
+    'Microsoft YaHei', sans-serif;
+  background-color: #f5f5f5;
+  min-height: 100vh;
+  font-size: 14px;
+  color: #333;
+}
+
+/* React 挂载点：限制最大宽度为 480px（手机屏幕宽度），水平居中 */
+#root {
+  max-width: 480px;
+  margin: 0 auto;
+  background-color: #fff;
+  min-height: 100vh;
+  position: relative;
+}

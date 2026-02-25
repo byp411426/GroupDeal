@@ -1,0 +1,149 @@
+/**
+ * LoginPage.css - 登录页样式
+ * 风格：渐变背景 + 白色卡片，简洁现代
+ */
+
+/* 登录页整体：渐变背景，垂直居中布局 */
+.login-page {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+/* 顶部 Logo 区域 */
+.login-header {
+  text-align: center;
+  margin-bottom: 30px;
+  color: #fff;
+}
+
+.login-logo {
+  font-size: 48px;
+  margin-bottom: 8px;
+}
+
+.login-brand {
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.login-slogan {
+  font-size: 14px;
+  opacity: 0.85;
+}
+
+/* 登录卡片：白色圆角卡片 */
+.login-card {
+  width: 100%;
+  max-width: 360px;
+  background: #fff;
+  border-radius: 16px;
+  padding: 28px 24px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+}
+
+.login-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: #333;
+  text-align: center;
+  margin-bottom: 16px;
+}
+
+/* 营销话术区域 */
+.login-tips {
+  background: #f8f4ff;
+  border-radius: 8px;
+  padding: 12px 14px;
+  margin-bottom: 20px;
+}
+
+.login-tips p {
+  font-size: 13px;
+  color: #666;
+  line-height: 1.8;
+}
+
+/* 表单组：每个输入框的包裹容器 */
+.form-group {
+  margin-bottom: 14px;
+}
+
+/* 输入框样式 */
+.form-input {
+  width: 100%;
+  height: 48px;
+  border: 1.5px solid #e0e0e0;
+  border-radius: 10px;
+  padding: 0 16px;
+  font-size: 15px;
+  color: #333;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+/* 输入框聚焦时高亮边框 */
+.form-input:focus {
+  border-color: #667eea;
+}
+
+/* 错误提示文字 */
+.form-error {
+  color: #e53935;
+  font-size: 13px;
+  margin-bottom: 10px;
+  text-align: center;
+}
+
+/* 登录按钮 */
+.login-btn {
+  width: 100%;
+  height: 48px;
+  background: linear-gradient(90deg, #4facfe 0%, #00f2fe 100%);
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  font-size: 17px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s, transform 0.1s;
+  margin-top: 4px;
+}
+
+.login-btn:hover {
+  opacity: 0.92;
+}
+
+.login-btn:active {
+  transform: scale(0.98);
+}
+
+.login-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* 底部提示 */
+.login-hint {
+  text-align: center;
+  font-size: 12px;
+  color: #aaa;
+  margin-top: 14px;
+}
+
+/* 切换登录/注册链接 */
+.login-switch {
+  color: #667eea;
+  cursor: pointer;
+  margin-left: 4px;
+  font-weight: 500;
+}
+
+.login-switch:hover {
+  text-decoration: underline;
+}

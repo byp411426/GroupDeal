@@ -1,10 +1,13 @@
 package cn.byp.domain.activity.adapter.repository;
 
+import cn.byp.domain.activity.model.entity.UserGroupBuyOrderDetailEntity;
 import cn.byp.domain.activity.model.valobj.GroupBuyActivityDiscountVO;
 import cn.byp.domain.activity.model.valobj.ScSkuActivityVO;
 import cn.byp.domain.activity.model.valobj.SkuVO;
+import cn.byp.domain.activity.model.valobj.TeamStatisticVO;
 
 import java.math.BigDecimal;
+import java.util.List;
 
 /**
  * @author Fuzhengwei bugstack.cn @小傅哥
@@ -27,4 +30,9 @@ public interface IActivityRepository {
     boolean cutRange(String userId);
 
 
+    List<UserGroupBuyOrderDetailEntity> queryInProgressUserGroupBuyOrderDetailListByOwner(Long activityId, String userId, Integer ownerCount);
+
+    List<UserGroupBuyOrderDetailEntity> queryInProgressUserGroupBuyOrderDetailListByRandom(Long activityId, String userId, Integer randomCount);
+
+    TeamStatisticVO queryTeamStatisticByActivityId(Long activityId);
 }
