@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.byp.infrastructure.dao.IFriendRequestDao">
+
+    <resultMap id="dataMap" type="cn.byp.infrastructure.dao.po.FriendRequest">
+        <id column="id" property="id"/>
+        <result column="request_id" property="requestId"/>
+        <result column="from_user_id" property="fromUserId"/>
+        <result column="to_user_id" property="toUserId"/>
+        <result column="message" property="message"/>
+        <result column="status" property="status"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_time" property="updateTime"/>
+    </resultMap>
+
+    <insert id="insert" parameterType="cn.byp.infrastructure.dao.po.FriendRequest">
+        INSERT INTO friend_request(request_id, from_user_id, to_user_id, message, status, create_time, update_time)
+        VALUES (#{requestId}, #{fromUserId}, #{toUserId}, #{message}, #{status}, NOW(), NOW())
+    </insert>
+
+    <select id="queryByRequestId" resultMap="dataMap">
+        SELECT id, request_id, from_user_id, to_user_id, message, status, create_time, update_time
+        FROM friend_request
+        WHERE request_id = #{requestId}
+    </select>
+
+    <select id="queryPendingByToUserId" resultMap="dataMap">
+        SELECT id, request_id, from_user_id, to_user_id, message, status, create_time, update_time
+        FROM friend_request
+        WHERE to_user_id = #{toUserId} AND status = 0
+        ORDER BY create_time DESC
+    </select>
+
+    <update id="updateStatus">
+        UPDATE friend_request SET status = #{status}, update_time = NOW()
+        WHERE request_id = #{requestId}
+    </update>
+
+    <select id="queryPendingByFromAndTo" resultMap="dataMap">
+        SELECT id, request_id, from_user_id, to_user_id, message, status, create_time, update_time
+        FROM friend_request
+        WHERE from_user_id = #{fromUserId} AND to_user_id = #{toUserId} AND status = 0
+    </select>
+
+</mapper>

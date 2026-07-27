@@ -1,0 +1,377 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.byp.infrastructure.dao.IMarketingDao">
+
+    <resultMap id="pointAccountMap" type="cn.byp.infrastructure.dao.po.PointAccount">
+        <id column="id" property="id"/>
+        <result column="user_id" property="userId"/>
+        <result column="total_earned_points" property="totalEarnedPoints"/>
+        <result column="total_consume_points" property="totalConsumePoints"/>
+        <result column="available_points" property="availablePoints"/>
+        <result column="frozen_points" property="frozenPoints"/>
+        <result column="status" property="status"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_time" property="updateTime"/>
+    </resultMap>
+
+    <resultMap id="pointBillMap" type="cn.byp.infrastructure.dao.po.PointBill">
+        <id column="id" property="id"/>
+        <result column="biz_id" property="bizId"/>
+        <result column="user_id" property="userId"/>
+        <result column="bill_type" property="billType"/>
+        <result column="change_points" property="changePoints"/>
+        <result column="before_available_points" property="beforeAvailablePoints"/>
+        <result column="after_available_points" property="afterAvailablePoints"/>
+        <result column="remark" property="remark"/>
+        <result column="create_time" property="createTime"/>
+    </resultMap>
+
+    <resultMap id="couponTemplateMap" type="cn.byp.infrastructure.dao.po.CouponTemplate">
+        <id column="id" property="id"/>
+        <result column="template_code" property="templateCode"/>
+        <result column="coupon_name" property="couponName"/>
+        <result column="coupon_type" property="couponType"/>
+        <result column="discount_rate" property="discountRate"/>
+        <result column="threshold_amount" property="thresholdAmount"/>
+        <result column="reduce_amount" property="reduceAmount"/>
+        <result column="min_pay_amount" property="minPayAmount"/>
+        <result column="goods_amount_max" property="goodsAmountMax"/>
+        <result column="applicable_goods_ids" property="applicableGoodsIds"/>
+        <result column="stock_total" property="stockTotal"/>
+        <result column="issued_count" property="issuedCount"/>
+        <result column="valid_type" property="validType"/>
+        <result column="valid_days" property="validDays"/>
+        <result column="valid_start_time" property="validStartTime"/>
+        <result column="valid_end_time" property="validEndTime"/>
+        <result column="status" property="status"/>
+        <result column="sort_order" property="sortOrder"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_time" property="updateTime"/>
+    </resultMap>
+
+    <resultMap id="userCouponMap" type="cn.byp.infrastructure.dao.po.UserCoupon">
+        <id column="id" property="id"/>
+        <result column="coupon_id" property="couponId"/>
+        <result column="user_id" property="userId"/>
+        <result column="template_id" property="templateId"/>
+        <result column="status" property="status"/>
+        <result column="lock_order_id" property="lockOrderId"/>
+        <result column="used_order_id" property="usedOrderId"/>
+        <result column="grant_source" property="grantSource"/>
+        <result column="grant_biz_id" property="grantBizId"/>
+        <result column="valid_start_time" property="validStartTime"/>
+        <result column="valid_end_time" property="validEndTime"/>
+        <result column="use_time" property="useTime"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_time" property="updateTime"/>
+        <result column="coupon_name" property="couponName"/>
+        <result column="coupon_type" property="couponType"/>
+        <result column="discount_rate" property="discountRate"/>
+        <result column="threshold_amount" property="thresholdAmount"/>
+        <result column="reduce_amount" property="reduceAmount"/>
+        <result column="min_pay_amount" property="minPayAmount"/>
+        <result column="goods_amount_max" property="goodsAmountMax"/>
+        <result column="applicable_goods_ids" property="applicableGoodsIds"/>
+    </resultMap>
+
+    <resultMap id="lotteryActivityMap" type="cn.byp.infrastructure.dao.po.LotteryActivity">
+        <id column="id" property="id"/>
+        <result column="activity_name" property="activityName"/>
+        <result column="draw_cost_points" property="drawCostPoints"/>
+        <result column="status" property="status"/>
+        <result column="start_time" property="startTime"/>
+        <result column="end_time" property="endTime"/>
+        <result column="remark" property="remark"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_time" property="updateTime"/>
+    </resultMap>
+
+    <resultMap id="lotteryAwardMap" type="cn.byp.infrastructure.dao.po.LotteryAward">
+        <id column="id" property="id"/>
+        <result column="activity_id" property="activityId"/>
+        <result column="award_name" property="awardName"/>
+        <result column="award_desc" property="awardDesc"/>
+        <result column="award_type" property="awardType"/>
+        <result column="award_value" property="awardValue"/>
+        <result column="coupon_template_id" property="couponTemplateId"/>
+        <result column="probability_weight" property="probabilityWeight"/>
+        <result column="stock_total" property="stockTotal"/>
+        <result column="stock_used" property="stockUsed"/>
+        <result column="fallback_award_id" property="fallbackAwardId"/>
+        <result column="status" property="status"/>
+        <result column="sort_order" property="sortOrder"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_time" property="updateTime"/>
+    </resultMap>
+
+    <resultMap id="lotteryUserProgressMap" type="cn.byp.infrastructure.dao.po.LotteryUserProgress">
+        <id column="id" property="id"/>
+        <result column="activity_id" property="activityId"/>
+        <result column="user_id" property="userId"/>
+        <result column="total_draw_count" property="totalDrawCount"/>
+        <result column="total_cost_points" property="totalCostPoints"/>
+        <result column="last_draw_time" property="lastDrawTime"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_time" property="updateTime"/>
+    </resultMap>
+
+    <resultMap id="lotteryMilestoneMap" type="cn.byp.infrastructure.dao.po.LotteryMilestone">
+        <id column="id" property="id"/>
+        <result column="activity_id" property="activityId"/>
+        <result column="milestone_count" property="milestoneCount"/>
+        <result column="reward_type" property="rewardType"/>
+        <result column="coupon_template_id" property="couponTemplateId"/>
+        <result column="point_value" property="pointValue"/>
+        <result column="reward_desc" property="rewardDesc"/>
+        <result column="status" property="status"/>
+        <result column="sort_order" property="sortOrder"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_time" property="updateTime"/>
+    </resultMap>
+
+    <resultMap id="userBlacklistMap" type="cn.byp.infrastructure.dao.po.UserBlacklist">
+        <id column="id" property="id"/>
+        <result column="user_id" property="userId"/>
+        <result column="block_type" property="blockType"/>
+        <result column="block_reason" property="blockReason"/>
+        <result column="status" property="status"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_time" property="updateTime"/>
+    </resultMap>
+
+    <select id="queryPointAccount" resultMap="pointAccountMap">
+        SELECT id, user_id, total_earned_points, total_consume_points, available_points, frozen_points, status, create_time, update_time
+        FROM mk_point_account
+        WHERE user_id = #{userId}
+    </select>
+
+    <insert id="insertPointAccount" parameterType="cn.byp.infrastructure.dao.po.PointAccount">
+        INSERT INTO mk_point_account(user_id, total_earned_points, total_consume_points, available_points, frozen_points, status, create_time, update_time)
+        VALUES (#{userId}, #{totalEarnedPoints}, #{totalConsumePoints}, #{availablePoints}, #{frozenPoints}, #{status}, NOW(), NOW())
+    </insert>
+
+    <select id="queryPointBillByBizId" resultMap="pointBillMap">
+        SELECT id, biz_id, user_id, bill_type, change_points, before_available_points, after_available_points, remark, create_time
+        FROM mk_point_bill
+        WHERE biz_id = #{bizId}
+    </select>
+
+    <update id="updateAddPoints">
+        UPDATE mk_point_account
+        SET total_earned_points = total_earned_points + #{points},
+            available_points = available_points + #{points},
+            update_time = NOW()
+        WHERE user_id = #{userId}
+    </update>
+
+    <update id="updateDeductPoints">
+        UPDATE mk_point_account
+        SET total_consume_points = total_consume_points + #{points},
+            available_points = available_points - #{points},
+            update_time = NOW()
+        WHERE user_id = #{userId}
+          AND available_points &gt;= #{points}
+    </update>
+
+    <insert id="insertPointBill" parameterType="cn.byp.infrastructure.dao.po.PointBill">
+        INSERT INTO mk_point_bill(biz_id, user_id, bill_type, change_points, before_available_points, after_available_points, remark, create_time)
+        VALUES (#{bizId}, #{userId}, #{billType}, #{changePoints}, #{beforeAvailablePoints}, #{afterAvailablePoints}, #{remark}, NOW())
+    </insert>
+
+    <select id="queryActiveLotteryActivity" resultMap="lotteryActivityMap">
+        SELECT id, activity_name, draw_cost_points, status, start_time, end_time, remark, create_time, update_time
+        FROM mk_lottery_activity
+        WHERE status = 1
+          AND start_time &lt;= #{now}
+          AND end_time &gt;= #{now}
+        ORDER BY id DESC
+        LIMIT 1
+    </select>
+
+    <select id="queryLotteryAwardList" resultMap="lotteryAwardMap">
+        SELECT id, activity_id, award_name, award_desc, award_type, award_value, coupon_template_id, probability_weight, stock_total, stock_used, fallback_award_id, status, sort_order, create_time, update_time
+        FROM mk_lottery_award
+        WHERE activity_id = #{activityId}
+          AND status = 1
+          AND (stock_total = -1 OR stock_used &lt; stock_total)
+        ORDER BY sort_order ASC, id ASC
+    </select>
+
+    <update id="updateAwardStock">
+        UPDATE mk_lottery_award
+        SET stock_used = stock_used + 1,
+            update_time = NOW()
+        WHERE id = #{awardId}
+          AND status = 1
+          AND (stock_total = -1 OR stock_used &lt; stock_total)
+    </update>
+
+    <select id="queryCouponTemplate" resultMap="couponTemplateMap">
+        SELECT id, template_code, coupon_name, coupon_type, discount_rate, threshold_amount, reduce_amount, min_pay_amount,
+               goods_amount_max, applicable_goods_ids, stock_total, issued_count, valid_type, valid_days,
+               valid_start_time, valid_end_time, status, sort_order, create_time, update_time
+        FROM mk_coupon_template
+        WHERE id = #{templateId}
+          AND status = 1
+    </select>
+
+    <update id="updateCouponTemplateIssuedCount">
+        UPDATE mk_coupon_template
+        SET issued_count = issued_count + 1,
+            update_time = NOW()
+        WHERE id = #{templateId}
+          AND status = 1
+          AND (stock_total = -1 OR issued_count &lt; stock_total)
+    </update>
+
+    <insert id="insertUserCoupon" parameterType="cn.byp.infrastructure.dao.po.UserCoupon">
+        INSERT INTO mk_user_coupon(coupon_id, user_id, template_id, status, lock_order_id, used_order_id, grant_source, grant_biz_id,
+                                   valid_start_time, valid_end_time, use_time, create_time, update_time)
+        VALUES (#{couponId}, #{userId}, #{templateId}, #{status}, #{lockOrderId}, #{usedOrderId}, #{grantSource}, #{grantBizId},
+                #{validStartTime}, #{validEndTime}, #{useTime}, NOW(), NOW())
+    </insert>
+
+    <select id="queryAvailableUserCoupons" resultMap="userCouponMap">
+        SELECT uc.id, uc.coupon_id, uc.user_id, uc.template_id, uc.status, uc.lock_order_id, uc.used_order_id, uc.grant_source, uc.grant_biz_id,
+               uc.valid_start_time, uc.valid_end_time, uc.use_time, uc.create_time, uc.update_time,
+               t.coupon_name, t.coupon_type, t.discount_rate, t.threshold_amount, t.reduce_amount, t.min_pay_amount, t.goods_amount_max, t.applicable_goods_ids
+        FROM mk_user_coupon uc
+        INNER JOIN mk_coupon_template t ON uc.template_id = t.id
+        WHERE uc.user_id = #{userId}
+          AND uc.status = 'AVAILABLE'
+          AND uc.valid_start_time &lt;= NOW()
+          AND uc.valid_end_time &gt;= NOW()
+          AND t.status = 1
+        ORDER BY uc.create_time DESC, uc.id DESC
+        <if test="limit != null and limit &gt; 0">
+            LIMIT #{limit}
+        </if>
+    </select>
+
+    <select id="countAvailableUserCoupons" resultType="java.lang.Integer">
+        SELECT COUNT(1)
+        FROM mk_user_coupon uc
+        INNER JOIN mk_coupon_template t ON uc.template_id = t.id
+        WHERE uc.user_id = #{userId}
+          AND uc.status = 'AVAILABLE'
+          AND uc.valid_start_time &lt;= NOW()
+          AND uc.valid_end_time &gt;= NOW()
+          AND t.status = 1
+    </select>
+
+    <select id="queryUserCoupon" resultMap="userCouponMap">
+        SELECT uc.id, uc.coupon_id, uc.user_id, uc.template_id, uc.status, uc.lock_order_id, uc.used_order_id, uc.grant_source, uc.grant_biz_id,
+               uc.valid_start_time, uc.valid_end_time, uc.use_time, uc.create_time, uc.update_time,
+               t.coupon_name, t.coupon_type, t.discount_rate, t.threshold_amount, t.reduce_amount, t.min_pay_amount, t.goods_amount_max, t.applicable_goods_ids
+        FROM mk_user_coupon uc
+        INNER JOIN mk_coupon_template t ON uc.template_id = t.id
+        WHERE uc.user_id = #{userId}
+          AND uc.coupon_id = #{couponId}
+          AND t.status = 1
+        LIMIT 1
+    </select>
+
+    <update id="lockUserCoupon">
+        UPDATE mk_user_coupon
+        SET status = 'LOCKED',
+            lock_order_id = #{orderId},
+            update_time = NOW()
+        WHERE user_id = #{userId}
+          AND coupon_id = #{couponId}
+          AND status = 'AVAILABLE'
+          AND valid_end_time &gt;= NOW()
+    </update>
+
+    <update id="useUserCoupon">
+        UPDATE mk_user_coupon
+        SET status = 'USED',
+            used_order_id = #{orderId},
+            use_time = NOW(),
+            update_time = NOW()
+        WHERE user_id = #{userId}
+          AND coupon_id = #{couponId}
+          AND lock_order_id = #{orderId}
+          AND status = 'LOCKED'
+    </update>
+
+    <update id="releaseUserCoupon">
+        UPDATE mk_user_coupon
+        SET status = 'AVAILABLE',
+            lock_order_id = NULL,
+            update_time = NOW()
+        WHERE user_id = #{userId}
+          AND coupon_id = #{couponId}
+          AND lock_order_id = #{orderId}
+          AND status = 'LOCKED'
+    </update>
+
+    <select id="queryLotteryUserProgress" resultMap="lotteryUserProgressMap">
+        SELECT id, activity_id, user_id, total_draw_count, total_cost_points, last_draw_time, create_time, update_time
+        FROM mk_lottery_user_progress
+        WHERE activity_id = #{activityId}
+          AND user_id = #{userId}
+    </select>
+
+    <insert id="insertLotteryUserProgress" parameterType="cn.byp.infrastructure.dao.po.LotteryUserProgress">
+        INSERT INTO mk_lottery_user_progress(activity_id, user_id, total_draw_count, total_cost_points, last_draw_time, create_time, update_time)
+        VALUES (#{activityId}, #{userId}, #{totalDrawCount}, #{totalCostPoints}, #{lastDrawTime}, NOW(), NOW())
+    </insert>
+
+    <update id="updateLotteryUserProgressIncrement">
+        UPDATE mk_lottery_user_progress
+        SET total_draw_count = total_draw_count + 1,
+            total_cost_points = total_cost_points + #{costPoints},
+            last_draw_time = #{lastDrawTime},
+            update_time = NOW()
+        WHERE activity_id = #{activityId}
+          AND user_id = #{userId}
+    </update>
+
+    <select id="queryReachableUnclaimedMilestones" resultMap="lotteryMilestoneMap">
+        SELECT id, activity_id, milestone_count, reward_type, coupon_template_id, point_value, reward_desc, status, sort_order, create_time, update_time
+        FROM mk_lottery_milestone m
+        WHERE m.activity_id = #{activityId}
+          AND m.status = 1
+          AND m.milestone_count &lt;= #{totalDrawCount}
+          AND NOT EXISTS (
+            SELECT 1
+            FROM mk_lottery_user_milestone um
+            WHERE um.activity_id = m.activity_id
+              AND um.milestone_id = m.id
+              AND um.user_id = #{userId}
+          )
+        ORDER BY m.milestone_count ASC
+    </select>
+
+    <insert id="insertLotteryUserMilestone" parameterType="cn.byp.infrastructure.dao.po.LotteryUserMilestone">
+        INSERT INTO mk_lottery_user_milestone(activity_id, milestone_id, user_id, draw_order_id, reward_desc, granted_coupon_id, granted_points, create_time)
+        VALUES (#{activityId}, #{milestoneId}, #{userId}, #{drawOrderId}, #{rewardDesc}, #{grantedCouponId}, #{grantedPoints}, NOW())
+    </insert>
+
+    <insert id="insertLotteryDrawOrder" parameterType="cn.byp.infrastructure.dao.po.LotteryDrawOrder">
+        INSERT INTO mk_lottery_draw_order(draw_order_id, activity_id, user_id, source, channel, cost_points, draw_count, award_id, award_desc, granted_points, granted_coupon_id, status, create_time, update_time)
+        VALUES (#{drawOrderId}, #{activityId}, #{userId}, #{source}, #{channel}, #{costPoints}, #{drawCount}, #{awardId}, #{awardDesc}, #{grantedPoints}, #{grantedCouponId}, #{status}, NOW(), NOW())
+    </insert>
+
+    <update id="updateLotteryDrawOrder">
+        UPDATE mk_lottery_draw_order
+        SET draw_count = #{drawCount},
+            award_id = #{awardId},
+            award_desc = #{awardDesc},
+            granted_points = #{grantedPoints},
+            granted_coupon_id = #{grantedCouponId},
+            status = #{status},
+            update_time = NOW()
+        WHERE draw_order_id = #{drawOrderId}
+    </update>
+
+    <select id="queryUserBlacklist" resultMap="userBlacklistMap">
+        SELECT id, user_id, block_type, block_reason, status, create_time, update_time
+        FROM mk_user_blacklist
+        WHERE user_id = #{userId}
+          AND block_type = #{blockType}
+          AND status = 1
+        LIMIT 1
+    </select>
+
+</mapper>

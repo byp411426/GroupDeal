@@ -1,0 +1,135 @@
+.notice-page {
+  background: #f7f6f3;
+}
+
+.notice-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 16px 12px;
+  background: #fff;
+}
+
+.notice-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: #2b1c14;
+}
+
+.notice-readall {
+  border: none;
+  background: none;
+  color: #ff6a3d;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.notice-skeleton {
+  padding: 20px 16px;
+}
+
+.notice-list,
+.request-list {
+  list-style: none;
+  padding: 12px;
+}
+
+.notice-item {
+  position: relative;
+  background: #fff;
+  border-radius: 12px;
+  padding: 14px 16px;
+  margin-bottom: 10px;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(80, 52, 38, 0.10);
+}
+
+.notice-read {
+  opacity: 0.65;
+}
+
+.notice-item-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.notice-item-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: #2b1c14;
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.notice-unread .notice-item-title::after {
+  content: '';
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #ff3d2e;
+  margin-left: 6px;
+  vertical-align: middle;
+}
+
+.notice-item-time {
+  font-size: 12px;
+  color: #b3a59c;
+  flex-shrink: 0;
+}
+
+.notice-item-content {
+  font-size: 13px;
+  color: #8a7a6f;
+  margin-top: 6px;
+  line-height: 1.5;
+}
+
+.request-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #fff;
+  border-radius: 12px;
+  padding: 14px 16px;
+  margin-bottom: 10px;
+  box-shadow: 0 4px 14px rgba(80, 52, 38, 0.10);
+}
+
+.request-info {
+  flex: 1;
+  min-width: 0;
+  margin-right: 12px;
+}
+
+.request-user {
+  font-size: 14px;
+  font-weight: 600;
+  color: #2b1c14;
+}
+
+.request-message {
+  font-size: 13px;
+  color: #8a7a6f;
+  margin-top: 4px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.request-time {
+  font-size: 12px;
+  color: #b3a59c;
+  display: block;
+  margin-top: 4px;
+}
+
+.request-actions {
+  display: flex;
+  gap: 8px;
+  flex-shrink: 0;
+}

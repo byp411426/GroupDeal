@@ -1,0 +1,80 @@
+/**
+ * PurchaseTicker.css - 购买通知浮窗样式
+ * 位置：固定在左下角
+ * 动画：从左侧滑入/滑出
+ */
+
+/* 浮窗容器：固定在左下角 */
+.purchase-ticker {
+  position: fixed;
+  bottom: 80px;   /* 在底部价格栏上方 */
+  left: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.96);
+  border-radius: 24px;
+  padding: 8px 14px 8px 8px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
+  z-index: 500;
+  max-width: 220px;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  /* 默认过渡，配合 JS 切换 class */
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.4s ease;
+}
+
+/* 滑入状态：正常位置，完全不透明 */
+.purchase-ticker.ticker-in {
+  transform: translateX(0);
+  opacity: 1;
+}
+
+/* 滑出状态：向左移出屏幕，透明 */
+.purchase-ticker.ticker-out {
+  transform: translateX(-120%);
+  opacity: 0;
+}
+
+/* 用户头像 emoji */
+.ticker-avatar {
+  font-size: 22px;
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  background: #f5f5f5;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+/* 文字内容区 */
+.ticker-content {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+/* 用户名 */
+.ticker-user {
+  font-size: 13px;
+  font-weight: 600;
+  color: #333;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 行为描述 */
+.ticker-action {
+  font-size: 12px;
+  color: #666;
+}
+
+/* 时间 */
+.ticker-time {
+  font-size: 12px;
+  color: #aaa;
+}

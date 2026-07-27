@@ -1,0 +1,171 @@
+/**
+ * index.css - 全局基础样式
+ *
+ * 作用：
+ * 1. 重置浏览器默认样式，保证跨浏览器一致性
+ * 2. 设置移动端优先的基础字体和盒模型
+ * 3. 模拟手机端宽度（最大 480px），居中显示
+ */
+
+/* 重置所有元素的内外边距，使用 border-box 盒模型（宽高包含 padding 和 border） */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* 根元素样式：设置字体、背景色、最小高度 */
+html, body {
+  font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, 'PingFang SC',
+    'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  background-color: var(--color-shell);
+  min-height: 100vh;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--color-ink);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* React 挂载点：移动端 480px，桌面端 1200px */
+#root {
+  max-width: 480px;
+  width: 100%;
+  margin: 0 auto;
+  background-color: #fff;
+  min-height: 100vh;
+  position: relative;
+  box-shadow: 0 0 32px rgba(43, 28, 20, 0.10);
+}
+
+/* 桌面端：放宽到 1200px */
+@media (min-width: 769px) {
+  #root {
+    max-width: 1200px;
+    box-shadow: none;
+    background-color: #f7f6f3;
+  }
+}
+
+.ghost-btn {
+  border: 1px solid #d8c4b8;
+  color: #5b4035;
+  background: #fff8f5;
+  border-radius: 12px;
+  padding: 8px 12px;
+  cursor: pointer;
+}
+
+/* ============ NutUI 主题定制：暖橙主色（差异化于拼多多大红） ============ */
+:root {
+  --color-shell: oklch(91.5% 0.012 55);
+  --color-canvas: oklch(96.7% 0.012 55);
+  --color-surface: oklch(99.2% 0.005 55);
+  --color-ink: oklch(25% 0.028 45);
+  --color-muted: oklch(55% 0.025 50);
+  --color-accent: oklch(66% 0.21 35);
+  --color-accent-strong: oklch(59% 0.23 30);
+  --color-success: oklch(52% 0.12 165);
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-pill: 999px;
+  --shadow-raised: 0 8px 24px rgba(80, 52, 38, 0.10);
+  --nutui-color-primary: #ff6a3d;
+  --nutui-color-primary-end: #ff3d2e;
+  --nutui-button-primary-background-color: linear-gradient(135deg, #ff6a3d 0%, #ff3d2e 100%);
+  --nutui-tabs-titles-item-active-color: #ff6a3d;
+  --nutui-tabs-tab-line-color: #ff6a3d;
+  --nutui-color-success: #2ba471;
+  --nutui-color-danger: #ff3d2e;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button,
+[role='button'] {
+  touch-action: manipulation;
+}
+
+button {
+  transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+button:active {
+  transform: scale(0.96);
+}
+
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+[role='button']:focus-visible {
+  outline: 3px solid color-mix(in oklch, var(--color-accent) 35%, transparent);
+  outline-offset: 2px;
+}
+
+.price,
+.countdown,
+.metric-pv,
+.metric-uv,
+.bar-value,
+.recommend-price,
+.goods-sales {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* 主 Tab 页面内容区预留底部 TabBar 空间 */
+.tab-page {
+  min-height: calc(100vh - 60px);
+  padding-bottom: 76px;
+  background: #f7f6f3;
+}
+
+/* 二级页通用容器 */
+.sub-page {
+  min-height: 100vh;
+  background: #f7f6f3;
+}
+
+/* 通用页面标题 */
+.page-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: #2b1c14;
+}
+
+@media (max-width: 768px) {
+  #root {
+    max-width: 100%;
+  }
+}
+
+/* ============ 桌面端窄容器居中策略 ============ */
+/* 非商品流页面：内容收窄到640px居中，两侧留背景色 */
+.page-narrow {
+  max-width: 640px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+/* 商品流页面：1200px多列 */
+.page-wide {
+  max-width: 1200px;
+  margin: 0 auto;
+}

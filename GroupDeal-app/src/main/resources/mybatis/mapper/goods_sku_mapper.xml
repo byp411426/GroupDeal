@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.byp.infrastructure.dao.IGoodsSkuDao">
+
+    <resultMap id="dataMap" type="cn.byp.infrastructure.dao.po.GoodsSku">
+        <id column="id" property="id"/>
+        <result column="sku_id" property="skuId"/>
+        <result column="spu_id" property="spuId"/>
+        <result column="sku_code" property="skuCode"/>
+        <result column="sku_name" property="skuName"/>
+        <result column="spec_json" property="specJson"/>
+        <result column="original_price" property="originalPrice"/>
+        <result column="sale_price" property="salePrice"/>
+        <result column="group_price" property="groupPrice"/>
+        <result column="stock" property="stock"/>
+        <result column="locked_stock" property="lockedStock"/>
+        <result column="sales_count" property="salesCount"/>
+        <result column="is_default" property="isDefault"/>
+        <result column="status" property="status"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_time" property="updateTime"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id, sku_id, spu_id, sku_code, sku_name, spec_json, original_price, sale_price,
+        group_price, stock, locked_stock, sales_count, is_default, status, create_time, update_time
+    </sql>
+
+    <select id="queryBySkuId" resultMap="dataMap">
+        select <include refid="Base_Column_List"/>
+        from goods_sku
+        where sku_id = #{skuId}
+        limit 1
+    </select>
+
+    <select id="queryBySpuId" resultMap="dataMap">
+        select <include refid="Base_Column_List"/>
+        from goods_sku
+        where spu_id = #{spuId}
+        order by is_default desc, create_time asc
+    </select>
+
+    <select id="queryDefaultSkuBySpuId" resultMap="dataMap">
+        select <include refid="Base_Column_List"/>
+        from goods_sku
+        where spu_id = #{spuId} and is_default = 1
+        limit 1
+    </select>
+
+    <select id="queryBySkuCode" resultMap="dataMap">
+        select <include refid="Base_Column_List"/>
+        from goods_sku
+        where sku_code = #{skuCode}
+        limit 1
+    </select>
+
+    <!-- P2-2: 商家端写操作 -->
+    <insert id="insertGoodsSku" parameterType="map">
+        INSERT INTO goods_sku (sku_id, spu_id, sku_code, sku_name, original_price, sale_price, group_price, stock, locked_stock, sales_count, is_default, status, create_time, update_time)
+        VALUES (#{skuId}, #{spuId}, #{skuCode}, #{skuName}, #{originalPrice}, #{salePrice}, #{groupPrice}, #{stock}, 0, 0, #{isDefault}, 1, NOW(), NOW())
+    </insert>
+
+    <update id="updateSkuPrice">
+        UPDATE goods_sku SET group_price = #{groupPrice}, stock = #{stock}, update_time = NOW()
+        WHERE sku_id = #{skuId}
+    </update>
+
+</mapper>

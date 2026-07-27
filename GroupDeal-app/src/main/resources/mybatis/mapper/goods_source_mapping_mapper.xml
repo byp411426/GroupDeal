@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.byp.infrastructure.dao.IGoodsSourceMappingDao">
+
+    <resultMap id="dataMap" type="cn.byp.infrastructure.dao.po.GoodsSourceMapping">
+        <id column="id" property="id"/>
+        <result column="source_platform" property="sourcePlatform"/>
+        <result column="external_spu_id" property="externalSpuId"/>
+        <result column="external_sku_id" property="externalSkuId"/>
+        <result column="spu_id" property="spuId"/>
+        <result column="sku_id" property="skuId"/>
+        <result column="external_url" property="externalUrl"/>
+        <result column="raw_data" property="rawData"/>
+        <result column="sync_status" property="syncStatus"/>
+        <result column="last_sync_time" property="lastSyncTime"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_time" property="updateTime"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id, source_platform, external_spu_id, external_sku_id, spu_id, sku_id,
+        external_url, raw_data, sync_status, last_sync_time, create_time, update_time
+    </sql>
+
+    <select id="queryByExternalId" resultMap="dataMap">
+        select <include refid="Base_Column_List"/>
+        from goods_source_mapping
+        where source_platform = #{sourcePlatform} and external_spu_id = #{externalSpuId}
+        limit 1
+    </select>
+
+</mapper>

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.byp.infrastructure.dao.IGoodsImportTaskDao">
+
+    <resultMap id="dataMap" type="cn.byp.infrastructure.dao.po.GoodsImportTask">
+        <id column="id" property="id"/>
+        <result column="task_id" property="taskId"/>
+        <result column="source_platform" property="sourcePlatform"/>
+        <result column="task_type" property="taskType"/>
+        <result column="total_count" property="totalCount"/>
+        <result column="success_count" property="successCount"/>
+        <result column="error_count" property="errorCount"/>
+        <result column="status" property="status"/>
+        <result column="remark" property="remark"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_time" property="updateTime"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id, task_id, source_platform, task_type, total_count, success_count, error_count, status, remark, create_time, update_time
+    </sql>
+
+    <select id="queryByTaskId" resultMap="dataMap">
+        select <include refid="Base_Column_List"/>
+        from goods_import_task
+        where task_id = #{taskId}
+        limit 1
+    </select>
+
+</mapper>

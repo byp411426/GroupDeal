@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.byp.infrastructure.dao.IUserStatsDao">
+
+    <resultMap id="dataMap" type="cn.byp.infrastructure.dao.po.UserStats">
+        <id column="id" property="id"/>
+        <result column="user_id" property="userId"/>
+        <result column="total_group_buy_count" property="totalGroupBuyCount"/>
+        <result column="total_group_buy_amount" property="totalGroupBuyAmount"/>
+        <result column="total_invite_count" property="totalInviteCount"/>
+        <result column="total_friend_count" property="totalFriendCount"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_time" property="updateTime"/>
+    </resultMap>
+
+    <insert id="insertIgnore" parameterType="cn.byp.infrastructure.dao.po.UserStats">
+        INSERT IGNORE INTO user_stats(user_id, total_group_buy_count, total_group_buy_amount, total_invite_count, total_friend_count, create_time, update_time)
+        VALUES (#{userId}, 0, 0.00, 0, 0, NOW(), NOW())
+    </insert>
+
+    <select id="queryByUserId" resultMap="dataMap">
+        SELECT id, user_id, total_group_buy_count, total_group_buy_amount, total_invite_count, total_friend_count, create_time, update_time
+        FROM user_stats
+        WHERE user_id = #{userId}
+    </select>
+
+    <update id="incrementGroupBuyCount">
+        UPDATE user_stats SET total_group_buy_count = total_group_buy_count + 1, update_time = NOW()
+        WHERE user_id = #{userId}
+    </update>
+
+    <update id="incrementGroupBuyAmount">
+        UPDATE user_stats SET total_group_buy_amount = total_group_buy_amount + #{amount}, update_time = NOW()
+        WHERE user_id = #{userId}
+    </update>
+
+    <update id="incrementInviteCount">
+        UPDATE user_stats SET total_invite_count = total_invite_count + 1, update_time = NOW()
+        WHERE user_id = #{userId}
+    </update>
+
+    <update id="updateFriendCount">
+        UPDATE user_stats SET total_friend_count = #{count}, update_time = NOW()
+        WHERE user_id = #{userId}
+    </update>
+
+</mapper>

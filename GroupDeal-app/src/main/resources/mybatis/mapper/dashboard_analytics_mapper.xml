@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.byp.infrastructure.dao.IDashboardAnalyticsDao">
+
+    <resultMap id="metricMap" type="cn.byp.infrastructure.dao.po.DashboardBusinessMetric">
+        <result column="dimension_id" property="dimensionId"/>
+        <result column="dimension_name" property="dimensionName"/>
+        <result column="merchant_id" property="merchantId"/>
+        <result column="shop_id" property="shopId"/>
+        <result column="category_id" property="categoryId"/>
+        <result column="spu_id" property="spuId"/>
+        <result column="lock_orders" property="lockOrders"/>
+        <result column="paid_orders" property="paidOrders"/>
+        <result column="paid_users" property="paidUsers"/>
+        <result column="team_success_orders" property="teamSuccessOrders"/>
+        <result column="delivered_orders" property="deliveredOrders"/>
+        <result column="gmv" property="gmv"/>
+    </resultMap>
+
+    <sql id="metricColumns">
+        COUNT(DISTINCT gol.out_trade_no) AS lock_orders,
+        COUNT(DISTINCT CASE WHEN gol.status = 1 THEN gol.out_trade_no END) AS paid_orders,
+        COUNT(DISTINCT CASE WHEN gol.status = 1 THEN gol.user_id END) AS paid_users,
+        COUNT(DISTINCT CASE WHEN gol.status = 1 AND gbo.status = 1 THEN gol.out_trade_no END) AS team_success_orders,
+        COUNT(DISTINCT CASE WHEN gol.status = 1 AND gol.delivery_status = 1 THEN gol.out_trade_no END) AS delivered_orders,
+        COALESCE(SUM(CASE WHEN gol.status = 1 THEN gol.pay_price ELSE 0 END), 0) AS gmv
+    </sql>
+
+    <sql id="filters">
+        AND COALESCE(gol.is_mock, 0) = 0
+        AND gol.create_time &gt;= STR_TO_DATE(#{startDate}, '%Y%m%d')
+        AND gol.create_time &lt; DATE_ADD(STR_TO_DATE(#{endDate}, '%Y%m%d'), INTERVAL 1 DAY)
+        <if test="merchantId != null">AND s.merchant_id = #{merchantId}</if>
+        <if test="shopId != null">AND s.shop_id = #{shopId}</if>
+        <if test="categoryId != null">AND s.category_id = #{categoryId}</if>
+        <if test="spuId != null">AND s.spu_id = #{spuId}</if>
+    </sql>
+
+    <select id="queryOverview" resultMap="metricMap">
+        SELECT NULL AS dimension_id, '经营总览' AS dimension_name,
+               #{merchantId} AS merchant_id, #{shopId} AS shop_id,
+               #{categoryId} AS category_id, #{spuId} AS spu_id,
+               <include refid="metricColumns"/>
+        FROM group_buy_order_list gol
+        JOIN goods_sku k ON k.sku_code = gol.goods_id
+        JOIN goods_spu s ON s.spu_id = k.spu_id
+        LEFT JOIN group_buy_order gbo ON gbo.team_id = gol.team_id
+        WHERE 1 = 1
+        <include refid="filters"/>
+    </select>
+
+    <select id="queryCategoryMetrics" resultMap="metricMap">
+        SELECT c.category_id AS dimension_id, c.category_name AS dimension_name,
+               NULL AS merchant_id, NULL AS shop_id, c.category_id, NULL AS spu_id,
+               <include refid="metricColumns"/>
+        FROM group_buy_order_list gol
+        JOIN goods_sku k ON k.sku_code = gol.goods_id
+        JOIN goods_spu s ON s.spu_id = k.spu_id
+        JOIN goods_category c ON c.category_id = s.category_id
+        LEFT JOIN group_buy_order gbo ON gbo.team_id = gol.team_id
+        WHERE 1 = 1
+        <include refid="filters"/>
+        GROUP BY c.category_id, c.category_name
+        ORDER BY gmv DESC, paid_orders DESC
+    </select>
+
+    <select id="queryProductMetrics" resultMap="metricMap">
+        SELECT s.spu_id AS dimension_id, s.goods_name AS dimension_name,
+               s.merchant_id, s.shop_id, s.category_id, s.spu_id,
+               <include refid="metricColumns"/>
+        FROM group_buy_order_list gol
+        JOIN goods_sku k ON k.sku_code = gol.goods_id
+        JOIN goods_spu s ON s.spu_id = k.spu_id
+        LEFT JOIN group_buy_order gbo ON gbo.team_id = gol.team_id
+        WHERE 1 = 1
+        <include refid="filters"/>
+        GROUP BY s.spu_id, s.goods_name, s.merchant_id, s.shop_id, s.category_id
+        ORDER BY gmv DESC, paid_orders DESC
+        LIMIT #{limit}
+    </select>
+</mapper>

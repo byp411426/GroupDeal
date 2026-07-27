@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.byp.infrastructure.dao.ICategoryDao">
+
+    <resultMap id="dataMap" type="cn.byp.infrastructure.dao.po.Category">
+        <id column="id" property="id"/>
+        <result column="category_id" property="categoryId"/>
+        <result column="parent_id" property="parentId"/>
+        <result column="category_name" property="categoryName"/>
+        <result column="category_path" property="categoryPath"/>
+        <result column="category_level" property="categoryLevel"/>
+        <result column="sort_order" property="sortOrder"/>
+        <result column="icon" property="icon"/>
+        <result column="status" property="status"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_time" property="updateTime"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id, category_id, parent_id, category_name, category_path, category_level, sort_order, icon, status, create_time, update_time
+    </sql>
+
+    <select id="queryAllCategories" resultMap="dataMap">
+        select <include refid="Base_Column_List"/>
+        from goods_category
+        where status = 1
+        order by category_level asc, sort_order asc
+    </select>
+
+    <select id="queryByLevel" resultMap="dataMap">
+        select <include refid="Base_Column_List"/>
+        from goods_category
+        where status = 1 and category_level = #{categoryLevel}
+        order by sort_order asc
+    </select>
+
+    <select id="queryByParentId" resultMap="dataMap">
+        select <include refid="Base_Column_List"/>
+        from goods_category
+        where status = 1 and parent_id = #{parentId}
+        order by sort_order asc
+    </select>
+
+    <select id="queryByCategoryId" resultMap="dataMap">
+        select <include refid="Base_Column_List"/>
+        from goods_category
+        where category_id = #{categoryId}
+        limit 1
+    </select>
+
+</mapper>

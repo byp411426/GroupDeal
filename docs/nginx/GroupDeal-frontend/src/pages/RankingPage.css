@@ -1,0 +1,150 @@
+.ranking-page {
+  background: #f7f6f3;
+}
+
+.ranking-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px;
+  background: linear-gradient(135deg, #ff6a3d 0%, #ff3d2e 100%);
+  color: #fff;
+}
+
+.ranking-title {
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.ranking-subtitle {
+  font-size: 12px;
+  opacity: 0.85;
+  margin-top: 2px;
+}
+
+.ranking-mine-chip {
+  text-align: center;
+  background: rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 12px;
+  padding: 6px 14px;
+}
+
+.ranking-mine-chip span {
+  display: block;
+  font-size: 12px;
+  opacity: 0.85;
+}
+
+.ranking-mine-chip strong {
+  display: block;
+  font-size: 16px;
+  font-weight: 800;
+  margin-top: 2px;
+}
+
+.ranking-controls {
+  background: #fff;
+  margin-top: 12px;
+}
+
+.ranking-scope {
+  padding: 10px 16px 14px;
+}
+
+.ranking-skeleton {
+  padding: 20px 16px;
+}
+
+.ranking-list {
+  list-style: none;
+  padding: 12px;
+}
+
+.ranking-item {
+  display: flex;
+  align-items: center;
+  background: #fff;
+  border-radius: 12px;
+  padding: 12px 14px;
+  margin-bottom: 8px;
+  box-shadow: 0 2px 6px rgba(43, 28, 20, 0.04);
+}
+
+.ranking-me {
+  border: 1.5px solid #ff6a3d;
+}
+
+.ranking-no {
+  width: 44px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #b3a59c;
+  flex-shrink: 0;
+}
+
+.ranking-no.rank-gold,
+.ranking-no.rank-silver,
+.ranking-no.rank-bronze {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 16px;
+  margin-right: 16px;
+}
+
+.ranking-no.rank-gold {
+  background: linear-gradient(135deg, #ffd700, #f0a500);
+  box-shadow: 0 2px 8px rgba(240, 165, 0, 0.4);
+}
+
+.ranking-no.rank-silver {
+  background: linear-gradient(135deg, #d7d7d7, #a8a8a8);
+  box-shadow: 0 2px 8px rgba(168, 168, 168, 0.4);
+}
+
+.ranking-no.rank-bronze {
+  background: linear-gradient(135deg, #e0a173, #b06a3b);
+  box-shadow: 0 2px 8px rgba(176, 106, 59, 0.4);
+}
+
+.ranking-user {
+  flex: 1;
+  font-size: 14px;
+  font-weight: 600;
+  color: #2b1c14;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ranking-me-tag {
+  display: inline-block;
+  font-style: normal;
+  font-size: 12px;
+  background: #ff6a3d;
+  color: #fff;
+  border-radius: 6px;
+  padding: 1px 6px;
+  margin-left: 6px;
+  vertical-align: middle;
+}
+
+.ranking-score {
+  font-size: 15px;
+  font-weight: 700;
+  color: #ff6a3d;
+}
+
+.ranking-score i {
+  font-style: normal;
+  font-size: 12px;
+  color: #b3a59c;
+  margin-left: 2px;
+  font-weight: 400;
+}

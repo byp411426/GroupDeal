@@ -1,0 +1,14 @@
+.main-layout {
+  min-height: 100vh;
+  background: #f7f6f3;
+}
+
+.main-content {
+  min-height: calc(100vh - 56px);
+  padding-bottom: 60px;
+}
+
+/* TabBar 激活色与全局主题统一 */
+.nut-tabbar {
+  box-shadow: 0 -2px 12px rgba(43, 28, 20, 0.06);
+}

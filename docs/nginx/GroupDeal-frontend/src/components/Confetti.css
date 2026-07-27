@@ -1,0 +1,57 @@
+/**
+ * Confetti.css - 彩带动画样式
+ *
+ * 核心动画：confettiFall
+ * 彩带从屏幕顶部（translateY: -20px）落到底部（translateY: 110vh）
+ * 同时水平漂移（translateX）和旋转（rotate），模拟真实飘落效果
+ */
+
+/* 全屏覆盖层：fixed 定位，pointer-events: none 不拦截点击 */
+.confetti-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 9999;
+  overflow: hidden;
+}
+
+/* 单个彩带片：绝对定位在顶部，通过动画落下 */
+.confetti-piece {
+  position: absolute;
+  top: -20px;
+  border-radius: 2px;
+  animation: confettiFall linear forwards;
+  opacity: 0.9;
+}
+
+/* 圆形彩带 */
+.confetti-piece.circle {
+  border-radius: 50%;
+}
+
+/* 矩形彩带（细长条） */
+.confetti-piece.rect {
+  border-radius: 2px;
+}
+
+/**
+ * 彩带飘落关键帧动画
+ * --drift 是通过 style 传入的 CSS 自定义属性（1 或 -1），控制漂移方向
+ * calc(var(--drift) * 80px) 让不同彩带向左或向右漂移
+ */
+@keyframes confettiFall {
+  0% {
+    transform: translateY(-20px) translateX(0) rotate(0deg);
+    opacity: 1;
+  }
+  80% {
+    opacity: 0.8;
+  }
+  100% {
+    transform: translateY(110vh) translateX(calc(var(--drift, 1) * 80px)) rotate(720deg);
+    opacity: 0;
+  }
+}

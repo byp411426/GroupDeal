@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.byp.infrastructure.dao.IFriendDao">
+
+    <resultMap id="dataMap" type="cn.byp.infrastructure.dao.po.Friend">
+        <id column="id" property="id"/>
+        <result column="user_id" property="userId"/>
+        <result column="friend_user_id" property="friendUserId"/>
+        <result column="nickname" property="nickname"/>
+        <result column="status" property="status"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_time" property="updateTime"/>
+    </resultMap>
+
+    <insert id="insert" parameterType="cn.byp.infrastructure.dao.po.Friend">
+        INSERT INTO friend(user_id, friend_user_id, nickname, status, create_time, update_time)
+        VALUES (#{userId}, #{friendUserId}, #{nickname}, 1, NOW(), NOW())
+    </insert>
+
+    <insert id="insertIgnore" parameterType="cn.byp.infrastructure.dao.po.Friend">
+        INSERT IGNORE INTO friend(user_id, friend_user_id, nickname, status, create_time, update_time)
+        VALUES (#{userId}, #{friendUserId}, #{nickname}, 1, NOW(), NOW())
+        ON DUPLICATE KEY UPDATE status = 1, update_time = NOW()
+    </insert>
+
+    <select id="queryByUserAndFriend" resultMap="dataMap">
+        SELECT id, user_id, friend_user_id, nickname, status, create_time, update_time
+        FROM friend
+        WHERE user_id = #{userId} AND friend_user_id = #{friendUserId} AND status = 1
+    </select>
+
+    <select id="queryFriendList" resultMap="dataMap">
+        SELECT f.id, f.user_id, f.friend_user_id,
+               COALESCE(u.nickname, f.nickname, f.friend_user_id) AS nickname,
+               f.status, f.create_time, f.update_time
+        FROM friend f
+        LEFT JOIN user u ON u.user_id = f.friend_user_id
+        WHERE f.user_id = #{userId} AND f.status = 1
+        ORDER BY f.create_time DESC
+    </select>
+
+    <update id="updateStatus">
+        UPDATE friend SET status = #{status}, update_time = NOW()
+        WHERE user_id = #{userId} AND friend_user_id = #{friendUserId}
+    </update>
+
+    <select id="countFriends" resultType="int">
+        SELECT COUNT(*) FROM friend WHERE user_id = #{userId} AND status = 1
+    </select>
+
+</mapper>

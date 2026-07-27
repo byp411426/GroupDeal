@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.byp.infrastructure.dao.IDeliveryTaskDao">
+
+    <resultMap id="dataMap" type="cn.byp.infrastructure.dao.po.DeliveryTask">
+        <id column="id" property="id"/>
+        <result column="user_id" property="userId"/>
+        <result column="team_id" property="teamId"/>
+        <result column="out_trade_no" property="outTradeNo"/>
+        <result column="delivery_count" property="deliveryCount"/>
+        <result column="delivery_status" property="deliveryStatus"/>
+        <result column="delivery_msg" property="deliveryMsg"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_time" property="updateTime"/>
+    </resultMap>
+
+    <insert id="insert" parameterType="cn.byp.infrastructure.dao.po.DeliveryTask">
+        insert into delivery_task(
+        user_id, team_id, out_trade_no, delivery_count, delivery_status, delivery_msg, create_time, update_time
+        )
+        values(
+        #{userId}, #{teamId}, #{outTradeNo}, #{deliveryCount}, #{deliveryStatus}, #{deliveryMsg}, now(), now()
+        )
+    </insert>
+
+    <select id="queryUnExecutedDeliveryTaskList" resultMap="dataMap">
+        select dt.user_id, dt.team_id, dt.out_trade_no, dt.delivery_count, dt.delivery_status, dt.delivery_msg, dt.create_time, dt.update_time
+        from delivery_task dt
+        inner join group_buy_order gbo on dt.team_id = gbo.team_id
+        where dt.delivery_status = 0
+          and gbo.status = 1
+        limit 50
+    </select>
+
+    <update id="updateDeliveryTaskStatusSuccess" parameterType="cn.byp.infrastructure.dao.po.DeliveryTask">
+        update delivery_task
+        set delivery_count = delivery_count + 1, delivery_status = 1, delivery_msg = #{deliveryMsg}, update_time = now()
+        where out_trade_no = #{outTradeNo}
+    </update>
+
+</mapper>

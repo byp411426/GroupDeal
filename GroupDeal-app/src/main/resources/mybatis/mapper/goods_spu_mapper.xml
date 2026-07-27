@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.byp.infrastructure.dao.IGoodsSpuDao">
+
+    <resultMap id="dataMap" type="cn.byp.infrastructure.dao.po.GoodsSpu">
+        <id column="id" property="id"/>
+        <result column="spu_id" property="spuId"/>
+        <result column="merchant_id" property="merchantId"/>
+        <result column="shop_id" property="shopId"/>
+        <result column="category_id" property="categoryId"/>
+        <result column="brand_name" property="brandName"/>
+        <result column="goods_name" property="goodsName"/>
+        <result column="sub_title" property="subTitle"/>
+        <result column="main_image" property="mainImage"/>
+        <result column="description" property="description"/>
+        <result column="source_type" property="sourceType"/>
+        <result column="status" property="status"/>
+        <result column="audit_status" property="auditStatus"/>
+        <result column="audit_remark" property="auditRemark"/>
+        <result column="recommend_weight" property="recommendWeight"/>
+        <result column="version" property="version"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_time" property="updateTime"/>
+        <result column="min_group_price" property="minGroupPrice"/>
+        <result column="max_original_price" property="maxOriginalPrice"/>
+        <result column="total_sales" property="totalSales"/>
+        <result column="default_sku_id" property="defaultSkuId"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id, spu_id, merchant_id, shop_id, category_id, brand_name, goods_name, sub_title,
+        main_image, description, source_type, status, audit_status, audit_remark,
+        recommend_weight, version, create_time, update_time
+    </sql>
+
+    <select id="queryBySpuId" resultMap="dataMap">
+        select <include refid="Base_Column_List"/>
+        from goods_spu
+        where spu_id = #{spuId}
+        limit 1
+    </select>
+
+    <select id="queryOnSaleList" resultMap="dataMap">
+        select s.id, s.spu_id, s.merchant_id, s.shop_id, s.category_id, s.brand_name,
+               s.goods_name, s.sub_title, s.main_image, s.description, s.source_type,
+               s.status, s.audit_status, s.audit_remark, s.recommend_weight, s.version,
+               s.create_time, s.update_time,
+               MIN(k.group_price) as min_group_price,
+               MAX(k.original_price) as max_original_price,
+               COALESCE(SUM(k.sales_count), 0) as total_sales
+        from goods_spu s
+        left join goods_sku k on s.spu_id = k.spu_id
+        where s.status = 'ON_SALE'
+        group by s.id
+        order by s.recommend_weight desc, s.create_time desc
+        limit #{offset}, #{limit}
+    </select>
+
+    <select id="queryByCategoryId" resultMap="dataMap">
+        select s.id, s.spu_id, s.merchant_id, s.shop_id, s.category_id, s.brand_name,
+               s.goods_name, s.sub_title, s.main_image, s.description, s.source_type,
+               s.status, s.audit_status, s.audit_remark, s.recommend_weight, s.version,
+               s.create_time, s.update_time,
+               MIN(k.group_price) as min_group_price,
+               MAX(k.original_price) as max_original_price,
+               COALESCE(SUM(k.sales_count), 0) as total_sales
+        from goods_spu s
+        left join goods_sku k on s.spu_id = k.spu_id
+        where s.status = 'ON_SALE'
+          and (s.category_id = #{categoryId}
+               or s.category_id in (select category_id from goods_category where parent_id = #{categoryId}))
+        group by s.id
+        order by s.recommend_weight desc, s.create_time desc
+        limit #{offset}, #{limit}
+    </select>
+
+    <select id="queryByMerchantId" resultMap="dataMap">
+        select s.id, s.spu_id, s.merchant_id, s.shop_id, s.category_id, s.brand_name,
+               s.goods_name, s.sub_title, s.main_image, s.description, s.source_type,
+               s.status, s.audit_status, s.audit_remark, s.recommend_weight, s.version,
+               s.create_time, s.update_time,
+               MIN(k.group_price) as min_group_price,
+               MAX(k.original_price) as max_original_price,
+               COALESCE(SUM(k.sales_count), 0) as total_sales,
+               MIN(k.sku_id) as default_sku_id
+        from goods_spu s
+        left join goods_sku k on s.spu_id = k.spu_id
+        <where>
+            <if test="merchantId != null">s.merchant_id = #{merchantId}</if>
+        </where>
+        group by s.id
+        order by s.create_time desc
+        limit #{offset}, #{limit}
+    </select>
+
+    <select id="countOnSale" resultType="int">
+        select count(*) from goods_spu where status = 'ON_SALE'
+    </select>
+
+    <select id="countByCategoryId" resultType="int">
+        select count(*) from goods_spu
+        where status = 'ON_SALE'
+          and (category_id = #{categoryId}
+               or category_id in (select category_id from goods_category where parent_id = #{categoryId}))
+    </select>
+
+    <update id="updateStatus">
+        update goods_spu set status = #{status} where spu_id = #{spuId}
+    </update>
+
+    <update id="updateRecommendWeight">
+        update goods_spu set recommend_weight = #{recommendWeight} where spu_id = #{spuId}
+    </update>
+
+    <!-- P2-2: 商家端写操作 -->
+    <insert id="insertGoodsSpu" parameterType="map">
+        INSERT INTO goods_spu (spu_id, merchant_id, shop_id, category_id, brand_name, goods_name, sub_title, main_image, description, source_type, status, audit_status, recommend_weight, create_time, update_time)
+        VALUES (#{spuId}, #{merchantId}, #{shopId}, #{categoryId}, #{brandName}, #{goodsName}, #{subTitle}, #{mainImage}, #{description}, #{sourceType}, #{status}, 'APPROVED', #{recommendWeight}, NOW(), NOW())
+    </insert>
+
+    <insert id="insertLegacySku">
+        INSERT IGNORE INTO sku (source, channel, goods_id, goods_name, original_price, create_time, update_time)
+        VALUES ('s01', 'c01', #{goodsId}, #{goodsName}, 0, NOW(), NOW())
+    </insert>
+
+    <insert id="insertScSkuActivity">
+        INSERT IGNORE INTO sc_sku_activity (source, channel, activity_id, goods_id, create_time, update_time)
+        VALUES ('s01', 'c01', #{activityId}, #{goodsId}, NOW(), NOW())
+    </insert>
+
+</mapper>

@@ -1,0 +1,195 @@
+/**
+ * PaymentModal.css - 支付弹窗样式
+ * 风格：微信支付风格，白色卡片 + 绿色确认按钮
+ */
+
+/* 遮罩层：固定定位覆盖全屏，半透明黑色背景 */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: flex-end; /* 弹窗从底部弹出，更符合移动端习惯 */
+  justify-content: center;
+  z-index: 1000;
+  /* 动画：遮罩层淡入 */
+  animation: fadeIn 0.2s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* 弹窗卡片：白色圆角，从底部滑入 */
+.modal-card {
+  width: 100%;
+  max-width: 480px;
+  background: #fff;
+  border-radius: 20px 20px 0 0;
+  padding: 28px 24px 40px;
+  text-align: center;
+  /* 动画：从底部滑入 */
+  animation: slideUp 0.3s ease;
+}
+
+@keyframes slideUp {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+
+/* 弹窗标题 */
+.modal-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: #1a1a1a;
+  margin-bottom: 10px;
+}
+
+/* 订单类型标签 */
+.modal-order-type {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 500;
+  margin-bottom: 12px;
+}
+
+.modal-order-type.group {
+  background: #fff3e0;
+  color: #e65100;
+}
+
+.modal-order-type.single {
+  background: #e8f5e9;
+  color: #2e7d32;
+}
+
+/* 支付金额 */
+.modal-amount {
+  font-size: 15px;
+  color: #666;
+  margin-bottom: 20px;
+}
+
+.modal-price {
+  font-size: 22px;
+  font-weight: 700;
+  color: #e53935;
+}
+
+/* 二维码容器 */
+.modal-qrcode {
+  width: 180px;
+  height: 180px;
+  margin: 0 auto 14px;
+  border: 1.5px solid #e0e0e0;
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.qrcode-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* 扫码提示文字 */
+.modal-tip {
+  font-size: 13px;
+  color: #999;
+  margin-bottom: 24px;
+}
+
+/* 按钮区域：两个按钮并排 */
+.modal-actions {
+  display: flex;
+  gap: 12px;
+}
+
+/* 取消按钮：灰色边框 */
+.btn-cancel {
+  flex: 1;
+  height: 48px;
+  border: 1.5px solid #ddd;
+  border-radius: 10px;
+  background: #fff;
+  color: #666;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.btn-cancel:hover {
+  background: #f5f5f5;
+}
+
+/* 确认按钮：微信绿色 */
+.btn-confirm {
+  flex: 1;
+  height: 48px;
+  border: none;
+  border-radius: 10px;
+  background: #07c160;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s, transform 0.1s;
+}
+
+.btn-confirm:hover {
+  opacity: 0.9;
+}
+
+.btn-confirm:active {
+  transform: scale(0.97);
+}
+
+.btn-confirm:disabled,
+.btn-cancel:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* 处理中的加载动画 */
+.processing-spinner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+}
+
+.processing-spinner .spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid #e0e0e0;
+  border-top-color: #07c160;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+.processing-spinner p {
+  margin-top: 12px;
+  font-size: 14px;
+  color: #666;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* 错误提示 */
+.modal-error {
+  color: #e53935;
+  font-size: 13px;
+  margin-bottom: 12px;
+}

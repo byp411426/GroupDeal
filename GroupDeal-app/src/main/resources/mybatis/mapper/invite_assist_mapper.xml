@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.byp.infrastructure.dao.IInviteAssistDao">
+
+    <resultMap id="dataMap" type="cn.byp.infrastructure.dao.po.InviteAssistRecord">
+        <id column="id" property="id"/>
+        <result column="record_id" property="recordId"/>
+        <result column="inviter_user_id" property="inviterUserId"/>
+        <result column="invitee_user_id" property="inviteeUserId"/>
+        <result column="team_id" property="teamId"/>
+        <result column="activity_id" property="activityId"/>
+        <result column="user_type" property="userType"/>
+        <result column="reward_points" property="rewardPoints"/>
+        <result column="status" property="status"/>
+        <result column="create_time" property="createTime"/>
+    </resultMap>
+
+    <insert id="insert" parameterType="cn.byp.infrastructure.dao.po.InviteAssistRecord">
+        INSERT INTO invite_assist_record(record_id, inviter_user_id, invitee_user_id, team_id, activity_id,
+                                         user_type, reward_points, status, create_time)
+        VALUES (#{recordId}, #{inviterUserId}, #{inviteeUserId}, #{teamId}, #{activityId},
+                #{userType}, #{rewardPoints}, #{status}, NOW())
+    </insert>
+
+    <select id="queryByInviterAndInvitee" resultMap="dataMap">
+        SELECT id, record_id, inviter_user_id, invitee_user_id, team_id, activity_id,
+               user_type, reward_points, status, create_time
+        FROM invite_assist_record
+        WHERE inviter_user_id = #{inviterUserId}
+          AND invitee_user_id = #{inviteeUserId}
+          AND team_id = #{teamId}
+        LIMIT 1
+    </select>
+
+</mapper>

@@ -1,0 +1,5 @@
+spring:
+  config:
+    name: GroupDeal-app
+  profiles:
+    active: dev

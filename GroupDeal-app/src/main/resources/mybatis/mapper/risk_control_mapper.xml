@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.byp.infrastructure.dao.IRiskControlDao">
+
+    <resultMap id="dataMap" type="cn.byp.infrastructure.dao.po.RiskControlLog">
+        <id column="id" property="id"/>
+        <result column="log_id" property="logId"/>
+        <result column="user_id" property="userId"/>
+        <result column="action" property="action"/>
+        <result column="client_ip" property="clientIp"/>
+        <result column="device_id" property="deviceId"/>
+        <result column="risk_type" property="riskType"/>
+        <result column="risk_level" property="riskLevel"/>
+        <result column="risk_desc" property="riskDesc"/>
+        <result column="create_time" property="createTime"/>
+    </resultMap>
+
+    <insert id="insert" parameterType="cn.byp.infrastructure.dao.po.RiskControlLog">
+        INSERT INTO risk_control_log(log_id, user_id, action, client_ip, device_id, risk_type, risk_level, risk_desc, create_time)
+        VALUES (#{logId}, #{userId}, #{action}, #{clientIp}, #{deviceId}, #{riskType}, #{riskLevel}, #{riskDesc}, NOW())
+    </insert>
+
+    <select id="queryByUserId" resultMap="dataMap">
+        SELECT id, log_id, user_id, action, client_ip, device_id, risk_type, risk_level, risk_desc, create_time
+        FROM risk_control_log
+        WHERE user_id = #{userId}
+        ORDER BY create_time DESC
+        LIMIT #{limit}
+    </select>
+
+</mapper>

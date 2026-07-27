@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.byp.infrastructure.dao.IRefundApprovalDao">
+
+    <resultMap id="dataMap" type="cn.byp.infrastructure.dao.po.RefundApproval">
+        <id column="id" property="id"/>
+        <result column="approval_id" property="approvalId"/>
+        <result column="user_id" property="userId"/>
+        <result column="out_trade_no" property="outTradeNo"/>
+        <result column="order_id" property="orderId"/>
+        <result column="refund_scene" property="refundScene"/>
+        <result column="approval_status" property="approvalStatus"/>
+        <result column="refund_reason" property="refundReason"/>
+        <result column="approver" property="approver"/>
+        <result column="approval_note" property="approvalNote"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_time" property="updateTime"/>
+    </resultMap>
+
+    <select id="queryByUserIdAndOutTradeNo" resultMap="dataMap">
+        select id, approval_id, user_id, out_trade_no, order_id, refund_scene, approval_status, refund_reason,
+               approver, approval_note, create_time, update_time
+        from group_buy_refund_approval
+        where user_id = #{userId}
+          and out_trade_no = #{outTradeNo}
+        limit 1
+    </select>
+
+    <insert id="insertOrUpdatePending" parameterType="cn.byp.infrastructure.dao.po.RefundApproval">
+        insert into group_buy_refund_approval(
+            approval_id, user_id, out_trade_no, order_id, refund_scene, approval_status,
+            refund_reason, approver, approval_note, create_time, update_time
+        ) values (
+            #{approvalId}, #{userId}, #{outTradeNo}, #{orderId}, #{refundScene}, #{approvalStatus},
+            #{refundReason}, #{approver}, #{approvalNote}, now(), now()
+        )
+        on duplicate key update
+            approval_id = values(approval_id),
+            order_id = values(order_id),
+            refund_scene = values(refund_scene),
+            approval_status = values(approval_status),
+            refund_reason = values(refund_reason),
+            approver = values(approver),
+            approval_note = values(approval_note),
+            update_time = now()
+    </insert>
+
+</mapper>

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.byp.infrastructure.dao.IGoodsImportErrorDao">
+
+    <resultMap id="dataMap" type="cn.byp.infrastructure.dao.po.GoodsImportError">
+        <id column="id" property="id"/>
+        <result column="task_id" property="taskId"/>
+        <result column="raw_id" property="rawId"/>
+        <result column="error_type" property="errorType"/>
+        <result column="error_msg" property="errorMsg"/>
+        <result column="create_time" property="createTime"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id, task_id, raw_id, error_type, error_msg, create_time
+    </sql>
+
+    <insert id="insert" parameterType="cn.byp.infrastructure.dao.po.GoodsImportError" useGeneratedKeys="true" keyProperty="id">
+        insert into goods_import_error (task_id, raw_id, error_type, error_msg)
+        values (#{taskId}, #{rawId}, #{errorType}, #{errorMsg})
+    </insert>
+
+    <select id="queryByTaskId" resultMap="dataMap">
+        select <include refid="Base_Column_List"/>
+        from goods_import_error
+        where task_id = #{taskId}
+        order by id asc
+    </select>
+
+</mapper>

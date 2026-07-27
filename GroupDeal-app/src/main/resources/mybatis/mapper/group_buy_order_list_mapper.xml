@@ -1,0 +1,194 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.byp.infrastructure.dao.IGroupBuyOrderListDao">
+
+    <resultMap id="dataMap" type="cn.byp.infrastructure.dao.po.GroupBuyOrderList">
+        <id column="id" property="id"/>
+        <result column="user_id" property="userId"/>
+        <result column="team_id" property="teamId"/>
+        <result column="order_id" property="orderId"/>
+        <result column="activity_id" property="activityId"/>
+        <result column="start_time" property="startTime"/>
+        <result column="end_time" property="endTime"/>
+        <result column="goods_id" property="goodsId"/>
+        <result column="goods_name" property="goodsName"/>
+        <result column="source" property="source"/>
+        <result column="channel" property="channel"/>
+        <result column="original_price" property="originalPrice"/>
+        <result column="deduction_price" property="deductionPrice"/>
+        <result column="coupon_discount_price" property="couponDiscountPrice"/>
+        <result column="pay_price" property="payPrice"/>
+        <result column="coupon_id" property="couponId"/>
+        <result column="coupon_name" property="couponName"/>
+        <result column="coupon_type" property="couponType"/>
+        <result column="status" property="status"/>
+        <result column="out_trade_no" property="outTradeNo"/>
+        <result column="out_trade_time" property="outTradeTime"/>
+        <result column="delivery_status" property="deliveryStatus"/>
+        <result column="delivery_time" property="deliveryTime"/>
+        <result column="delivery_msg" property="deliveryMsg"/>
+        <result column="team_status" property="teamStatus"/>
+        <result column="target_count" property="targetCount"/>
+        <result column="lock_count" property="lockCount"/>
+        <result column="complete_count" property="completeCount"/>
+        <result column="biz_id" property="bizId"/>
+        <result column="is_mock" property="isMock"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_time" property="updateTime"/>
+    </resultMap>
+
+    <insert id="insert" parameterType="cn.byp.infrastructure.dao.po.GroupBuyOrderList">
+        insert into group_buy_order_list(
+        user_id, team_id, order_id, activity_id, start_time,
+        end_time, goods_id, source, channel, original_price,
+        deduction_price, coupon_discount_price, pay_price, coupon_id, coupon_name, coupon_type, status, out_trade_no, biz_id, is_mock, create_time, update_time
+        )
+        values(
+        #{userId}, #{teamId}, #{orderId}, #{activityId}, #{startTime},
+        #{endTime}, #{goodsId}, #{source}, #{channel}, #{originalPrice},
+        #{deductionPrice}, #{couponDiscountPrice}, #{payPrice}, #{couponId}, #{couponName}, #{couponType}, #{status}, #{outTradeNo}, #{bizId}, 0, now(), now()
+        )
+    </insert>
+
+    <select id="queryGroupBuyOrderRecordByOutTradeNo" parameterType="cn.byp.infrastructure.dao.po.GroupBuyOrderList" resultMap="dataMap">
+        select user_id, team_id, order_id, activity_id, start_time,
+        end_time, goods_id, source, channel, original_price, deduction_price, coupon_discount_price, pay_price, coupon_id, coupon_name, coupon_type, status,
+        out_trade_no, out_trade_time, delivery_status, delivery_time, delivery_msg, biz_id, create_time, update_time
+        from group_buy_order_list
+        where out_trade_no = #{outTradeNo} and user_id = #{userId}
+    </select>
+
+    <select id="queryRefundOrderByOutTradeNo" parameterType="cn.byp.infrastructure.dao.po.GroupBuyOrderList" resultMap="dataMap">
+        select gol.user_id, gol.team_id, gol.order_id, gol.activity_id, gol.goods_id, gol.pay_price, gol.coupon_id,
+               gol.status, gol.out_trade_no, gol.out_trade_time, gol.create_time,
+               gbo.status as team_status, gbo.target_count, gbo.lock_count, gbo.complete_count
+        from group_buy_order_list gol
+                 left join group_buy_order gbo on gol.team_id = gbo.team_id
+        where gol.out_trade_no = #{outTradeNo}
+          and gol.user_id = #{userId}
+        limit 1
+    </select>
+
+    <select id="queryOrderCountByActivityId" parameterType="cn.byp.infrastructure.dao.po.GroupBuyOrderList" resultType="java.lang.Integer">
+        select count(id) from group_buy_order_list
+        where user_id = #{userId} and activity_id = #{activityId} and status in (0, 1)
+    </select>
+
+    <select id="queryUserJoinTeamCount" parameterType="cn.byp.infrastructure.dao.po.GroupBuyOrderList" resultType="java.lang.Integer">
+        select count(1)
+        from group_buy_order_list
+        where user_id = #{userId}
+          and team_id = #{teamId}
+          and status in (0, 1)
+    </select>
+
+    <update id="updateOrderStatus2COMPLETE" parameterType="cn.byp.infrastructure.dao.po.GroupBuyOrderList">
+        update group_buy_order_list
+        set status = 1, out_trade_time = #{outTradeTime}, update_time = now()
+        where user_id = #{userId} and out_trade_no = #{outTradeNo} and status = 0
+    </update>
+
+    <update id="updateDeliveryCompleted" parameterType="cn.byp.infrastructure.dao.po.GroupBuyOrderList">
+        update group_buy_order_list gol
+        inner join group_buy_order gbo on gol.team_id = gbo.team_id
+        set gol.delivery_status = 1, gol.delivery_time = now(), gol.delivery_msg = #{deliveryMsg}, gol.update_time = now()
+        where gol.user_id = #{userId}
+          and gol.out_trade_no = #{outTradeNo}
+          and gol.status = 1
+          and gol.delivery_status = 0
+          and gbo.status = 1
+    </update>
+
+    <update id="updateOrderStatus2REFUND" parameterType="cn.byp.infrastructure.dao.po.GroupBuyOrderList">
+        update group_buy_order_list
+        set status = 2, update_time = now()
+        where user_id = #{userId} and out_trade_no = #{outTradeNo} and status = 0
+    </update>
+
+    <update id="updateOrderStatusPaid2REFUND" parameterType="cn.byp.infrastructure.dao.po.GroupBuyOrderList">
+        update group_buy_order_list
+        set status = 2, update_time = now()
+        where user_id = #{userId} and out_trade_no = #{outTradeNo} and status = 1
+    </update>
+
+    <select id="queryGroupBuyCompleteOrderOutTradeNoListByTeamId" parameterType="java.lang.String" resultType="java.lang.String">
+        select out_trade_no
+        from group_buy_order_list
+        where team_id = #{teamId} and status = 1
+    </select>
+
+
+    <select id="queryInProgressUserGroupBuyOrderDetailListByUserId"
+            parameterType="cn.byp.infrastructure.dao.po.GroupBuyOrderList" resultMap="dataMap">
+        select user_id, team_id, out_trade_no
+        from group_buy_order_list
+        where activity_id = #{activityId} and user_id = #{userId} and status in (0, 1) and end_time > now()
+        order by id desc
+        limit #{count}
+    </select>
+
+    <select id="queryInProgressUserGroupBuyOrderDetailListByRandom"
+            parameterType="cn.byp.infrastructure.dao.po.GroupBuyOrderList" resultMap="dataMap">
+        select user_id, team_id, out_trade_no
+        from group_buy_order_list
+        where
+            activity_id = #{activityId} and
+            goods_id = #{goodsId} and
+            team_id in (select team_id from group_buy_order where activity_id = #{activityId} and status = 0) and
+            team_id not in (select team_id from group_buy_order_list where activity_id = #{activityId} and user_id = #{userId} and status in (0, 1)) and
+            user_id != #{userId} and
+            status in (0, 1)
+            and end_time > now()
+        order by id desc
+        limit #{count}
+    </select>
+
+    <select id="queryInProgressUserGroupBuyOrderDetailListByActivityId" parameterType="java.lang.Long"
+            resultMap="dataMap">
+        select user_id, team_id, out_trade_no
+        from group_buy_order_list
+        where activity_id = #{activityId} and status in (0, 1)
+        group by team_id, user_id, out_trade_no
+    </select>
+
+    <select id="queryTimeoutUnpaidOrderList" parameterType="java.lang.Integer" resultMap="dataMap">
+        select user_id, out_trade_no
+        from group_buy_order_list
+        where status = 0
+          and create_time <![CDATA[ <= ]]> date_sub(now(), interval 30 minute)
+        order by create_time asc
+        limit #{limit}
+    </select>
+
+    <select id="queryUserGroupBuyOrderList" parameterType="java.lang.String" resultMap="dataMap">
+        select gol.id, gol.user_id, gol.team_id, gol.order_id, gol.activity_id, gol.start_time, gol.end_time,
+               gol.goods_id, sku.goods_name, gol.source, gol.channel, gol.original_price, gol.deduction_price, gol.coupon_discount_price, gol.pay_price,
+               gol.coupon_id, gol.coupon_name, gol.coupon_type, gol.status,
+               out_trade_no, out_trade_time, delivery_status, delivery_time, delivery_msg,
+               gbo.status as team_status, gbo.target_count, gbo.complete_count,
+               biz_id, gol.create_time, gol.update_time
+        from group_buy_order_list gol
+        left join group_buy_order gbo on gol.team_id = gbo.team_id
+        left join sku on gol.goods_id = sku.goods_id
+        where gol.user_id = #{userId}
+        order by gol.create_time desc
+    </select>
+
+    <select id="queryOrderListByTeamId" parameterType="java.lang.String" resultMap="dataMap">
+        select user_id, team_id, order_id, activity_id, goods_id, source, channel,
+               original_price, deduction_price, coupon_discount_price, pay_price,
+               coupon_id, coupon_name, coupon_type, status, out_trade_no, out_trade_time,
+               delivery_status, biz_id, create_time, update_time
+        from group_buy_order_list
+        where team_id = #{teamId} and status in (0, 1)
+        order by create_time asc
+    </select>
+
+    <!-- 刷新所有 mock 订单明细的过期时间（关联进行中 mock 团） -->
+    <update id="refreshMockOrderListEndTime">
+        update group_buy_order_list gol
+        inner join group_buy_order gbo on gol.team_id = gbo.team_id
+        set gol.end_time = #{endTime}, gol.update_time = now()
+        where gbo.is_mock = 1 and gbo.status = 0 and gol.is_mock = 1
+    </update>
+</mapper>

@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.byp.infrastructure.dao.IRefundLocalMessageDao">
+
+    <resultMap id="dataMap" type="cn.byp.infrastructure.dao.po.RefundLocalMessage">
+        <id column="id" property="id"/>
+        <result column="message_id" property="messageId"/>
+        <result column="user_id" property="userId"/>
+        <result column="out_trade_no" property="outTradeNo"/>
+        <result column="message_type" property="messageType"/>
+        <result column="message_status" property="messageStatus"/>
+        <result column="message_body" property="messageBody"/>
+        <result column="retry_count" property="retryCount"/>
+        <result column="next_retry_time" property="nextRetryTime"/>
+        <result column="error_msg" property="errorMsg"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_time" property="updateTime"/>
+    </resultMap>
+
+    <insert id="insert" parameterType="cn.byp.infrastructure.dao.po.RefundLocalMessage">
+        insert into group_buy_refund_local_message(
+            message_id, user_id, out_trade_no, message_type, message_status, message_body,
+            retry_count, next_retry_time, error_msg, create_time, update_time
+        ) values (
+            #{messageId}, #{userId}, #{outTradeNo}, #{messageType}, #{messageStatus}, #{messageBody},
+            #{retryCount}, #{nextRetryTime}, #{errorMsg}, now(), now()
+        )
+    </insert>
+
+    <update id="updateMessageStatusSent" parameterType="java.lang.String">
+        update group_buy_refund_local_message
+        set message_status = 1, update_time = now()
+        where message_id = #{messageId}
+          and message_status in (0, 1)
+    </update>
+
+    <update id="updateMessageStatusConsumed" parameterType="java.lang.String">
+        update group_buy_refund_local_message
+        set message_status = 2, update_time = now()
+        where message_id = #{messageId}
+          and message_status in (0, 1, 2)
+    </update>
+
+    <update id="updateMessageStatusRetry">
+        update group_buy_refund_local_message
+        set retry_count = retry_count + 1,
+            next_retry_time = #{nextRetryTime},
+            error_msg = #{errorMsg},
+            update_time = now()
+        where message_id = #{messageId}
+          and message_status in (0, 1)
+    </update>
+
+    <update id="updateMessageStatusFail">
+        update group_buy_refund_local_message
+        set message_status = 3,
+            error_msg = #{errorMsg},
+            update_time = now()
+        where message_id = #{messageId}
+          and message_status in (0, 1, 3)
+    </update>
+
+    <select id="queryNeedRetryMessageList" resultMap="dataMap">
+        select id, message_id, user_id, out_trade_no, message_type, message_status, message_body, retry_count,
+               next_retry_time, error_msg, create_time, update_time
+        from group_buy_refund_local_message
+        where message_type = 'REFUND_COMMAND'
+          and message_status in (0, 1)
+          and retry_count &lt; 5
+          and next_retry_time &lt;= now()
+        order by id asc
+        limit #{limit}
+    </select>
+
+    <select id="queryLatestRefundMessage" resultMap="dataMap">
+        select id, message_id, user_id, out_trade_no, message_type, message_status, message_body, retry_count,
+               next_retry_time, error_msg, create_time, update_time
+        from group_buy_refund_local_message
+        where user_id = #{userId}
+          and out_trade_no = #{outTradeNo}
+          and message_type = 'REFUND_COMMAND'
+        order by id desc
+        limit 1
+    </select>
+
+</mapper>
